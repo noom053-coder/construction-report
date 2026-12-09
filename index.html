@@ -337,7 +337,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.5 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.6 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -3428,27 +3428,79 @@
       const rate = parseNum(ps.ratePerDay);
       const totalMoney = stats.totalDays * rate;
 
+      const sched = buildContractWeeks(p.startDate, p.endDate);
+      const contractStartIso = toIsoDate(sched.start);
+      const contractEndIso = toIsoDate(sched.end);
+      const weekdayHeaders = [
+        { label: 'จ.', cls: 'text-slate-500' },
+        { label: 'อ.', cls: 'text-slate-500' },
+        { label: 'พ.', cls: 'text-slate-500' },
+        { label: 'พฤ.', cls: 'text-slate-500' },
+        { label: 'ศ.', cls: 'text-slate-500' },
+        { label: 'ส.', cls: 'text-indigo-600' },
+        { label: 'อา.', cls: 'text-rose-600' }
+      ];
+      const weekdayRowHtml = weekdayHeaders.map(w =>
+        `<div class="text-center text-[10px] font-bold py-0.5 ${w.cls}">${w.label}</div>`
+      ).join('');
+
       const monthBlocksHtml = stats.monthStats.map((mo, mIdx) => {
         const thMonth = THAI_MONTHS[mo.month];
         const thYear = mo.year + 543;
+        const firstDowMon = (new Date(mo.year, mo.month, 1).getDay() + 6) % 7;
         let dayBtns = '';
+        for (let pad = 0; pad < firstDowMon; pad++) {
+          dayBtns += `<div class="h-8"></div>`;
+        }
+        let inContractCount = 0;
         for (let d = 1; d <= mo.daysInMonth; d++) {
           const iso = isoOfYmd(mo.year, mo.month, d);
+          const dow = new Date(mo.year, mo.month, d).getDay(); // 0=Sun, 6=Sat
           const isChecked = !!ps.checkedDates[iso];
-          const cls = isChecked
-            ? 'bg-blue-600 text-white border-blue-600 font-bold shadow-xs'
-            : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400 hover:bg-blue-50';
-          dayBtns += `<button type="button" data-pay-day="${iso}" class="h-7 rounded-md border text-xs transition ${cls}">${d}</button>`;
+          const inContract = iso >= contractStartIso && iso <= contractEndIso;
+          if (inContract) inContractCount++;
+          const isStart = iso === contractStartIso;
+          const isEnd = iso === contractEndIso;
+
+          let cls = '';
+          if (isChecked) {
+            cls = 'bg-blue-600 text-white border-blue-600 font-bold shadow-xs hover:bg-blue-700';
+          } else if (inContract) {
+            const textColor = dow === 0 ? 'text-rose-600' : (dow === 6 ? 'text-indigo-700' : 'text-emerald-900');
+            cls = `bg-emerald-50 ${textColor} border-emerald-300 font-semibold hover:bg-emerald-100 hover:border-emerald-500`;
+          } else {
+            const textColor = dow === 0 ? 'text-rose-300' : 'text-slate-400';
+            cls = `bg-slate-100/70 ${textColor} border-slate-200/80 hover:bg-slate-200/70 hover:text-slate-600`;
+          }
+          const ringCls = (isStart || isEnd) ? ' ring-2 ring-emerald-500/80 ring-offset-1' : '';
+          const tip = isStart
+            ? `วันเริ่มสัญญา (${d} ${thMonth} ${thYear})`
+            : isEnd
+              ? `วันสิ้นสุดสัญญา (${d} ${thMonth} ${thYear})`
+              : inContract
+                ? `อยู่ในช่วงสัญญา (${d} ${thMonth} ${thYear})`
+                : `นอกช่วงสัญญา (${d} ${thMonth} ${thYear})`;
+          const badgeDot = isStart
+            ? '<span class="block text-[8px] leading-none font-bold opacity-90">เริ่ม</span>'
+            : isEnd
+              ? '<span class="block text-[8px] leading-none font-bold opacity-90">สิ้นสุด</span>'
+              : '';
+          dayBtns += `<button type="button" data-pay-day="${iso}" title="${tip}" class="h-8 rounded-md border text-xs leading-tight flex flex-col items-center justify-center transition ${cls}${ringCls}"><span>${d}</span>${badgeDot}</button>`;
         }
         return `
-          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-2.5 space-y-2">
+          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-2.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-slate-800">เดือน ${thMonth} ${thYear} <span class="text-blue-700">(${mo.count} วัน)</span></div>
-              <div class="flex items-center gap-1.5">
+              <div class="text-xs font-bold text-slate-800">
+                เดือน ${thMonth} ${thYear}
+                <span class="text-blue-700">(${mo.count} วัน)</span>
+                ${inContractCount > 0 ? `<span class="text-[10px] font-normal text-emerald-700 ml-1">• ในสัญญา ${inContractCount} วัน</span>` : `<span class="text-[10px] font-normal text-slate-400 ml-1">• นอกสัญญา</span>`}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-pay-clear-month="${mIdx}" class="text-[11px] text-rose-600 hover:underline">ล้างเดือนนี้</button>
                 ${stats.monthStats.length > 1 ? `<button type="button" data-pay-del-month="${mIdx}" class="text-[11px] px-1.5 py-0.5 rounded border border-rose-200 bg-white text-rose-600 hover:bg-rose-50">ลบเดือน</button>` : ''}
               </div>
             </div>
+            <div class="grid grid-cols-7 gap-1 border-b border-amber-200/70 pb-1">${weekdayRowHtml}</div>
             <div class="grid grid-cols-7 gap-1">${dayBtns}</div>
           </div>
         `;
@@ -3489,9 +3541,20 @@
           </div>
         </div>
 
-        <!-- Clickable Monthly Calendars -->
+        <!-- Clickable Monthly Calendars (Real Calendar + Contract Range) -->
         <div class="space-y-2.5">
-          <div class="text-xs font-bold text-slate-700">คลิกวันที่เพื่อติ๊ก (√) หรือยกเลิกวันปฏิบัติงานจริง:</div>
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-slate-700">ปฏิทินจริงตามช่วงสัญญา (คลิกวันที่เพื่อติ๊ก √):</div>
+            <div class="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1">
+              <span><strong>ช่วงสัญญา:</strong> ${esc(p.startDate)} – ${esc(p.endDate)} (${esc(p.durationDays)} วัน)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-600 pt-0.5">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> ติ๊กแล้ว (√)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-50 border border-emerald-400 inline-block"></span> อยู่ในช่วงสัญญา</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> นอกช่วงสัญญา</span>
+              <span class="text-rose-600 font-semibold">สีแดง = วันอาทิตย์</span>
+            </div>
+          </div>
           ${monthBlocksHtml}
         </div>
 
@@ -3549,7 +3612,7 @@
           const iso = isoOfYmd(mo.year, mo.month, d);
           const ck = ps.checkedDates[iso];
           row1Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
-          row1Checks += `<td style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700;">${ck ? '&#8730;' : ''}</td>`;
+          row1Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
         }
         row1Days += `<td style="border:1px solid #000;"></td>`;
         row1Checks += `<td style="border:1px solid #000;"></td>`;
@@ -3562,7 +3625,7 @@
             const iso = isoOfYmd(mo.year, mo.month, d);
             const ck = ps.checkedDates[iso];
             row2Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
-            row2Checks += `<td style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700;">${ck ? '&#8730;' : ''}</td>`;
+            row2Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
           } else {
             row2Days += `<td style="border:1px solid #000;"></td>`;
             row2Checks += `<td style="border:1px solid #000;"></td>`;
