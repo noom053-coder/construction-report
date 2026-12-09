@@ -337,7 +337,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.6 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.7 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -1144,7 +1144,8 @@
           ratePerDay: '350',
           customRangeStart: '',
           customRangeEnd: '',
-          statusFooterText: 'ทำงานตามสัญญาจ้าง'
+          statusFooterText: 'ทำงานตามสัญญาจ้าง',
+          tableStyle: 'calendar'
         },
         cmPlan: {
           docDate: '26 กันยายน 2569',
@@ -3528,6 +3529,15 @@
           </div>
         </div>
 
+        <!-- A4 Table Layout Selector -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-700">รูปแบบตารางบนกระดาษ A4</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-pay-table-style="calendar" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition ${(ps.tableStyle || 'calendar') === 'calendar' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">ปฏิทินจริง (จ.–อา.)</button>
+            <button type="button" data-pay-table-style="grid20" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition ${(ps.tableStyle || 'calendar') === 'grid20' ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">ตารางเดิม (1–20 / 21–31)</button>
+          </div>
+        </div>
+
         <!-- Smart Sync Actions -->
         <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 space-y-2">
           <div class="text-[11px] font-bold text-blue-900">ดึงวันปฏิบัติงานอัตโนมัติ / จัดการเดือน</div>
@@ -3603,52 +3613,127 @@
       const startRangeText = ps.customRangeStart || (stats.firstDateObj ? formatThaiDateFull(stats.firstDateObj) : '........................');
       const endRangeText = ps.customRangeEnd || (stats.lastDateObj ? formatThaiDateFull(stats.lastDateObj) : '........................');
 
-      const monthTablesHtml = stats.monthStats.map(mo => {
-        const thMonth = THAI_MONTHS[mo.month];
-        const thYear = mo.year + 543;
-        let row1Days = '';
-        let row1Checks = '';
-        for (let d = 1; d <= 20; d++) {
-          const iso = isoOfYmd(mo.year, mo.month, d);
-          const ck = ps.checkedDates[iso];
-          row1Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
-          row1Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
-        }
-        row1Days += `<td style="border:1px solid #000;"></td>`;
-        row1Checks += `<td style="border:1px solid #000;"></td>`;
+      const tableStyle = ps.tableStyle || 'calendar';
+      const sched = buildContractWeeks(p.startDate, p.endDate);
+      const contractStartIso = toIsoDate(sched.start);
+      const contractEndIso = toIsoDate(sched.end);
 
-        let row2Days = '';
-        let row2Checks = '';
-        for (let i = 1; i <= 19; i++) {
-          const d = 20 + i;
-          if (d <= mo.daysInMonth) {
+      let monthTablesHtml = '';
+      if (tableStyle === 'calendar') {
+        const colsCss = stats.monthStats.length === 1 ? '1fr' : '1fr 1fr';
+        const cardsHtml = stats.monthStats.map(mo => {
+          const thMonth = THAI_MONTHS[mo.month];
+          const thYear = mo.year + 543;
+          const firstDowMon = (new Date(mo.year, mo.month, 1).getDay() + 6) % 7;
+          const totalCells = Math.ceil((firstDowMon + mo.daysInMonth) / 7) * 7;
+          let rowsHtml = '';
+          for (let cellIdx = 0; cellIdx < totalCells; cellIdx += 7) {
+            let tds = '';
+            for (let col = 0; col < 7; col++) {
+              const d = (cellIdx + col) - firstDowMon + 1;
+              if (d < 1 || d > mo.daysInMonth) {
+                tds += `<td style="border:1px solid #000; background:#f8fafc; height:29px;"></td>`;
+              } else {
+                const iso = isoOfYmd(mo.year, mo.month, d);
+                const ck = !!ps.checkedDates[iso];
+                const inContract = iso >= contractStartIso && iso <= contractEndIso;
+                const isStart = iso === contractStartIso;
+                const isEnd = iso === contractEndIso;
+                const bg = ck
+                  ? '#eff6ff'
+                  : (inContract ? '#ecfdf5' : '#f3f4f6');
+                const dayColor = inContract
+                  ? (col === 6 ? '#dc2626' : (col === 5 ? '#4338ca' : '#0f172a'))
+                  : (col === 6 ? '#f87171' : '#94a3b8');
+                const tagText = isStart ? 'เริ่ม' : (isEnd ? 'สิ้นสุด' : '');
+                const borderStyle = (isStart || isEnd)
+                  ? 'border:1.5px solid #059669;'
+                  : 'border:1px solid #000;';
+                tds += `
+                  <td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="${borderStyle} background:${bg}; height:29px; padding:1px 2px; vertical-align:top; text-align:center; cursor:pointer; line-height:1;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5pt; color:${dayColor}; font-weight:${inContract ? '700' : '400'};">
+                      <span>${d}</span>
+                      ${tagText ? `<span style="font-size:8pt; color:#047857; font-weight:700;">${tagText}</span>` : ''}
+                    </div>
+                    <div style="font-size:13.5pt; font-weight:700; color:#2563eb; min-height:14px; line-height:1;">${ck ? '&#8730;' : ''}</div>
+                  </td>
+                `;
+              }
+            }
+            rowsHtml += `<tr>${tds}</tr>`;
+          }
+          return `
+            <table style="width:100%; border-collapse:collapse; table-layout:fixed; line-height:1.1; page-break-inside:avoid;">
+              <tr>
+                <td colspan="7" style="background:#ffe699; border:1px solid #000; padding:2px 6px; font-size:13.5pt;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><strong>เดือน ${thMonth} ${thYear}</strong></span>
+                    <span style="color:#2563eb; font-weight:700;">รวม ${mo.count} วัน</span>
+                  </div>
+                </td>
+              </tr>
+              <tr style="background:#fff8dc; font-size:11.5pt; font-weight:700; text-align:center;">
+                <td style="border:1px solid #000; padding:1px 0;">จ.</td>
+                <td style="border:1px solid #000; padding:1px 0;">อ.</td>
+                <td style="border:1px solid #000; padding:1px 0;">พ.</td>
+                <td style="border:1px solid #000; padding:1px 0;">พฤ.</td>
+                <td style="border:1px solid #000; padding:1px 0;">ศ.</td>
+                <td style="border:1px solid #000; padding:1px 0; color:#4338ca;">ส.</td>
+                <td style="border:1px solid #000; padding:1px 0; color:#dc2626;">อา.</td>
+              </tr>
+              ${rowsHtml}
+            </table>
+          `;
+        }).join('');
+        monthTablesHtml = `<div style="display:grid; grid-template-columns:${colsCss}; gap:6px; margin-bottom:6px; align-items:start;">${cardsHtml}</div>`;
+      } else {
+        monthTablesHtml = stats.monthStats.map(mo => {
+          const thMonth = THAI_MONTHS[mo.month];
+          const thYear = mo.year + 543;
+          let row1Days = '';
+          let row1Checks = '';
+          for (let d = 1; d <= 20; d++) {
             const iso = isoOfYmd(mo.year, mo.month, d);
             const ck = ps.checkedDates[iso];
-            row2Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
-            row2Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
-          } else {
-            row2Days += `<td style="border:1px solid #000;"></td>`;
-            row2Checks += `<td style="border:1px solid #000;"></td>`;
+            row1Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
+            row1Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
           }
-        }
-        // Col 20 = total count, Col 21 = วัน
-        row2Days += `<td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td>`;
-        row2Checks += `<td style="text-align:center; border:1px solid #000; font-size:13.5pt; font-weight:700; color:#2563eb;">${mo.count}</td><td style="text-align:center; border:1px solid #000; font-size:13pt;">วัน</td>`;
+          row1Days += `<td style="border:1px solid #000;"></td>`;
+          row1Checks += `<td style="border:1px solid #000;"></td>`;
 
-        return `
-          <table style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:6px; line-height:1.15;">
-            <tr>
-              <td colspan="21" style="background:#ffe699; border:1px solid #000; padding:2px 8px; font-size:14pt;">
-                <strong>เดือน</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thMonth} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thYear}
-              </td>
-            </tr>
-            <tr>${row1Days}</tr>
-            <tr>${row1Checks}</tr>
-            <tr>${row2Days}</tr>
-            <tr>${row2Checks}</tr>
-          </table>
-        `;
-      }).join('');
+          let row2Days = '';
+          let row2Checks = '';
+          for (let i = 1; i <= 19; i++) {
+            const d = 20 + i;
+            if (d <= mo.daysInMonth) {
+              const iso = isoOfYmd(mo.year, mo.month, d);
+              const ck = ps.checkedDates[iso];
+              row2Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
+              row2Checks += `<td data-pay-day="${iso}" title="คลิกเพื่อติ๊ก/ยกเลิกวันที่ ${d} ${thMonth} ${thYear}" style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700; cursor:pointer;">${ck ? '&#8730;' : ''}</td>`;
+            } else {
+              row2Days += `<td style="border:1px solid #000;"></td>`;
+              row2Checks += `<td style="border:1px solid #000;"></td>`;
+            }
+          }
+          // Col 20 = total count, Col 21 = วัน
+          row2Days += `<td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td>`;
+          row2Checks += `<td style="text-align:center; border:1px solid #000; font-size:13.5pt; font-weight:700; color:#2563eb;">${mo.count}</td><td style="text-align:center; border:1px solid #000; font-size:13pt;">วัน</td>`;
+
+          return `
+            <table style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:6px; line-height:1.15;">
+              <tr>
+                <td colspan="21" style="background:#ffe699; border:1px solid #000; padding:2px 8px; font-size:14pt;">
+                  <strong>เดือน</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thMonth} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thYear}
+                </td>
+              </tr>
+              <tr>${row1Days}</tr>
+              <tr>${row1Checks}</tr>
+              <tr>${row2Days}</tr>
+              <tr>${row2Checks}</tr>
+            </table>
+          `;
+        }).join('');
+      }
 
       return `
         <div class="a4-sheet doc-font" style="padding: 10mm 11mm 10mm 11mm; font-size: 14pt; line-height: 1.2;">
@@ -3706,10 +3791,17 @@
               <td style="border-right:1px solid #000; padding:2px 8px;">หมายถึง มีการปฏิบัติงาน</td>
             </tr>
             <tr>
-              <td style="border-left:1px solid #000; border-bottom:1px solid #000;"></td>
+              <td style="border-left:1px solid #000; ${tableStyle === 'calendar' ? '' : 'border-bottom:1px solid #000;'}"></td>
               <td style="border:1px solid #000; padding:2px;">&nbsp;</td>
-              <td style="border-right:1px solid #000; border-bottom:1px solid #000; padding:2px 8px;">หมายถึง ไม่มีการปฏิบัติงาน</td>
+              <td style="border-right:1px solid #000; ${tableStyle === 'calendar' ? '' : 'border-bottom:1px solid #000;'} padding:2px 8px;">หมายถึง ไม่มีการปฏิบัติงาน</td>
             </tr>
+            ${tableStyle === 'calendar' ? `
+            <tr>
+              <td style="border-left:1px solid #000; border-bottom:1px solid #000;"></td>
+              <td style="border:1px solid #000; background:#ecfdf5; padding:2px;">&nbsp;</td>
+              <td style="border-right:1px solid #000; border-bottom:1px solid #000; padding:2px 8px;">หมายถึง ช่วงระยะเวลาตามสัญญาจ้าง (${esc(p.startDate)} – ${esc(p.endDate)})</td>
+            </tr>
+            ` : ''}
           </table>
 
           <!-- Bottom Gray Date Range Strip -->
@@ -4248,6 +4340,13 @@
 
       // Pay Summary events
       if (state.activeView === 'paySummary') {
+        container.querySelectorAll('[data-pay-table-style]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.paySummary.tableStyle = btn.dataset.payTableStyle;
+            saveState();
+            renderContent();
+          });
+        });
         container.querySelectorAll('[data-pay-day]').forEach(btn => {
           btn.addEventListener('click', () => {
             const iso = btn.dataset.payDay;
