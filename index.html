@@ -337,7 +337,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.4 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.5 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -1134,6 +1134,18 @@
           requestAction: 'ขอให้ผู้รับจ้างเพิ่มจำนวนช่างฝีมือและคนงาน พร้อมจัดส่งวัสดุก่อสร้างให้เพียงพอ เพื่อเร่งรัดงานให้แล้วเสร็จภายในกำหนดสัญญา หากเกินกำหนดจะต้องเสียค่าปรับตามสัญญา',
           deadlineDate: ''
         },
+        paySummary: {
+          orderSubject: 'แต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานสำหรับการจ้างก่อสร้าง',
+          months: [], // [{ year: 2026, month: 8 }, ...] (0-indexed month) — auto-populated from contract dates if empty
+          checkedDates: {}, // { 'YYYY-MM-DD': true }
+          signerMode: 'main', // 'main' | 'co' | 'custom'
+          customSignerName: '',
+          customSignerRole: '',
+          ratePerDay: '350',
+          customRangeStart: '',
+          customRangeEnd: '',
+          statusFooterText: 'ทำงานตามสัญญาจ้าง'
+        },
         cmPlan: {
           docDate: '26 กันยายน 2569',
           currentWeekNo: 3,
@@ -1235,6 +1247,14 @@
         startNotice: { ...def.startNotice, ...(parsed.startNotice || {}) },
         dueNotice: { ...def.dueNotice, ...(parsed.dueNotice || {}) },
         accelerate: { ...def.accelerate, ...(parsed.accelerate || {}) },
+        paySummary: {
+          ...def.paySummary,
+          ...(parsed.paySummary || {}),
+          months: Array.isArray(parsed.paySummary?.months) ? parsed.paySummary.months : [],
+          checkedDates: parsed.paySummary?.checkedDates && typeof parsed.paySummary.checkedDates === 'object'
+            ? parsed.paySummary.checkedDates
+            : {}
+        },
         cmPlan: {
           ...def.cmPlan,
           ...(parsed.cmPlan || {}),
@@ -1632,6 +1652,15 @@
         toolbarIcon: 'bg-sky-100 text-sky-700'
       },
       {
+        id: 'paySummary', label: 'สรุปผลการควบคุมงาน (เบิกค่าตอบแทน)', icon: 'calendar-check-2',
+        desc: 'ตารางสรุปวันปฏิบัติงานรายเดือนประกอบการเบิกค่าตอบแทนผู้ควบคุมงาน ดึงวันจากรายงานประจำวันได้อัตโนมัติ',
+        idleCls: 'border-lime-600 bg-lime-50/75 hover:bg-lime-100/80 text-lime-950',
+        activeCls: 'border-lime-800 bg-gradient-to-r from-lime-600 to-green-600 text-white shadow-sm',
+        iconIdle: 'bg-lime-100 text-lime-700',
+        iconActive: 'bg-white/20 text-white',
+        toolbarIcon: 'bg-lime-100 text-lime-700'
+      },
+      {
         id: 'cmPlan', label: 'แผนงานก่อสร้าง (CM / S-Curve)', icon: 'bar-chart-3',
         desc: 'ตารางแผนงาน Bar Chart และกราฟ S-Curve เปรียบเทียบแผนงานสะสมกับผลงานจริงตามหลัก CM',
         idleCls: 'border-amber-500 bg-amber-50/70 hover:bg-amber-100/80 text-amber-950',
@@ -1817,6 +1846,7 @@
         { id: 'accelerate', title: 'บันทึกเร่งรัดการก่อสร้าง', sub: 'หนังสือเร่งรัดงานล่าช้ากว่าแผน', color: 'from-amber-500 to-orange-600', icon: 'alert-circle' },
         { id: 'inspection', title: 'ใบตรวจรับงานจ้าง', sub: 'บันทึกการตรวจรับพัสดุโดยคณะกรรมการ', color: 'from-rose-500 to-pink-600', icon: 'badge-check' },
         { id: 'photos', title: 'ภาพถ่ายผลการปฏิบัติงาน', sub: 'ก่อน / ระหว่าง / หลัง / ตรวจรับ (เพิ่มหน้าได้)', color: 'from-sky-500 to-cyan-600', icon: 'camera' },
+        { id: 'paySummary', title: 'สรุปคุมงาน (เบิกค่าตอบแทน)', sub: 'ตารางติ๊กวันปฏิบัติงานรายเดือน + คำนวณเงิน', color: 'from-lime-600 to-green-600', icon: 'calendar-check-2' },
         { id: 'cmPlan', title: 'แผนงานก่อสร้าง (CM)', sub: 'Bar Chart + กราฟ S-Curve + ค่า SPI', color: 'from-amber-500 to-yellow-600', icon: 'bar-chart-3' }
       ];
 
@@ -3335,6 +3365,304 @@
       }
     }
 
+    // ==================== 8.5 SUPERVISION SUMMARY FOR ALLOWANCE (สรุปผลการควบคุมงาน) ====================
+    function buildContractMonthsList() {
+      const sched = buildContractWeeks(state.project.startDate, state.project.endDate);
+      const list = [];
+      const cur = new Date(sched.start.getFullYear(), sched.start.getMonth(), 1);
+      const endM = new Date(sched.end.getFullYear(), sched.end.getMonth(), 1);
+      while (cur <= endM && list.length < 12) {
+        list.push({ year: cur.getFullYear(), month: cur.getMonth() });
+        cur.setMonth(cur.getMonth() + 1);
+      }
+      // Ensure at least 4 months are shown by default (matching standard 4-month layout) if contract is shorter, or keep exact contract months
+      if (!list.length) {
+        const now = new Date();
+        list.push({ year: now.getFullYear(), month: now.getMonth() });
+      }
+      return list;
+    }
+
+    function ensurePaySummaryMonths() {
+      if (!state.paySummary.months || !state.paySummary.months.length) {
+        state.paySummary.months = buildContractMonthsList();
+      }
+      return state.paySummary.months;
+    }
+
+    function isoOfYmd(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function getPaySummaryStats() {
+      const months = ensurePaySummaryMonths();
+      const checked = state.paySummary.checkedDates || {};
+      let totalDays = 0;
+      const allCheckedIsos = [];
+
+      const monthStats = months.map(mo => {
+        const daysInMonth = new Date(mo.year, mo.month + 1, 0).getDate();
+        let count = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = isoOfYmd(mo.year, mo.month, d);
+          if (checked[iso]) {
+            count++;
+            allCheckedIsos.push(iso);
+          }
+        }
+        totalDays += count;
+        return { ...mo, daysInMonth, count };
+      });
+
+      allCheckedIsos.sort();
+      const firstDateObj = allCheckedIsos.length ? fromIsoDate(allCheckedIsos[0]) : null;
+      const lastDateObj = allCheckedIsos.length ? fromIsoDate(allCheckedIsos[allCheckedIsos.length - 1]) : null;
+
+      return { monthStats, totalDays, firstDateObj, lastDateObj };
+    }
+
+    function renderPaySummaryEditor() {
+      const p = state.project;
+      const ps = state.paySummary;
+      const stats = getPaySummaryStats();
+      const rate = parseNum(ps.ratePerDay);
+      const totalMoney = stats.totalDays * rate;
+
+      const monthBlocksHtml = stats.monthStats.map((mo, mIdx) => {
+        const thMonth = THAI_MONTHS[mo.month];
+        const thYear = mo.year + 543;
+        let dayBtns = '';
+        for (let d = 1; d <= mo.daysInMonth; d++) {
+          const iso = isoOfYmd(mo.year, mo.month, d);
+          const isChecked = !!ps.checkedDates[iso];
+          const cls = isChecked
+            ? 'bg-blue-600 text-white border-blue-600 font-bold shadow-xs'
+            : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400 hover:bg-blue-50';
+          dayBtns += `<button type="button" data-pay-day="${iso}" class="h-7 rounded-md border text-xs transition ${cls}">${d}</button>`;
+        }
+        return `
+          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-800">เดือน ${thMonth} ${thYear} <span class="text-blue-700">(${mo.count} วัน)</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-pay-clear-month="${mIdx}" class="text-[11px] text-rose-600 hover:underline">ล้างเดือนนี้</button>
+                ${stats.monthStats.length > 1 ? `<button type="button" data-pay-del-month="${mIdx}" class="text-[11px] px-1.5 py-0.5 rounded border border-rose-200 bg-white text-rose-600 hover:bg-rose-50">ลบเดือน</button>` : ''}
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1">${dayBtns}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <!-- Allowance Calculator (Editor-side helper only) -->
+        <div class="rounded-xl border border-lime-300 bg-lime-50/80 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-lime-900 flex items-center gap-1.5">
+              <i data-lucide="calculator" class="w-4 h-4 text-lime-700"></i>
+              คำนวณค่าตอบแทนผู้ควบคุมงาน (เฉพาะหน้าจอนี้)
+            </span>
+            <span class="text-xs font-bold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-lime-200">${stats.totalDays} วัน</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">อัตราค่าตอบแทน (บาท/วัน)</label>
+              <input type="number" min="0" step="50" data-bind="paySummary.ratePerDay" value="${esc(ps.ratePerDay)}" class="w-full px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-lime-300 bg-white" />
+            </div>
+            <div class="bg-white rounded-lg border border-lime-200 px-2.5 py-1.5 text-right">
+              <div class="text-[10px] text-slate-500">ยอดเบิกโดยประมาณ</div>
+              <div class="text-base font-extrabold text-lime-800">${fmtNum(totalMoney)} บาท</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Sync Actions -->
+        <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 space-y-2">
+          <div class="text-[11px] font-bold text-blue-900">ดึงวันปฏิบัติงานอัตโนมัติ / จัดการเดือน</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="btnPaySyncDaily" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> ดึงวันจากรายงานประจำวัน
+            </button>
+            <button type="button" id="btnPayResetMonths" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-blue-300 text-blue-800 hover:bg-blue-100 transition">ตั้งเดือนตามสัญญา</button>
+            <button type="button" id="btnPayAddMonth" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">+ เพิ่มเดือนถัดไป</button>
+            <button type="button" id="btnPayClearAll" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 transition">ล้างติ๊กทั้งหมด</button>
+          </div>
+        </div>
+
+        <!-- Clickable Monthly Calendars -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-slate-700">คลิกวันที่เพื่อติ๊ก (√) หรือยกเลิกวันปฏิบัติงานจริง:</div>
+          ${monthBlocksHtml}
+        </div>
+
+        <!-- Signer & Header Details -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+          <div class="text-xs font-bold text-slate-700">ผู้ลงชื่อและข้อความประกอบแบบฟอร์ม</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ผู้ลงชื่อควบคุมงาน</label>
+            <select data-bind="paySummary.signerMode" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white">
+              <option value="main" ${ps.signerMode === 'main' ? 'selected' : ''}>ผู้ควบคุมงานหลัก (${esc(p.supervisorMainName)})</option>
+              <option value="co" ${ps.signerMode === 'co' ? 'selected' : ''}>ผู้ควบคุมงานร่วม (${esc(p.supervisorCoName)})</option>
+              <option value="custom" ${ps.signerMode === 'custom' ? 'selected' : ''}>ระบุชื่อ–ตำแหน่งเอง</option>
+            </select>
+          </div>
+          ${ps.signerMode === 'custom' ? `
+            <div class="grid grid-cols-2 gap-2">
+              ${inputField('ชื่อผู้ควบคุมงาน', 'paySummary.customSignerName', ps.customSignerName, 'เช่น นายกฤตวิทย์ กันทะวงค์')}
+              ${inputField('ตำแหน่ง', 'paySummary.customSignerRole', ps.customSignerRole, 'เช่น วิศวกรโยธาปฏิบัติการ')}
+            </div>
+          ` : ''}
+          ${inputField('เรื่อง (ในหัวตารางคำสั่ง)', 'paySummary.orderSubject', ps.orderSubject)}
+          <div class="grid grid-cols-2 gap-2">
+            ${inputField('ระยะวันที่เริ่ม (เว้นว่าง = อัตโนมัติ)', 'paySummary.customRangeStart', ps.customRangeStart, 'เว้นว่าง = ใช้วันแรกที่ติ๊ก')}
+            ${inputField('ถึงวันที่ (เว้นว่าง = อัตโนมัติ)', 'paySummary.customRangeEnd', ps.customRangeEnd, 'เว้นว่าง = ใช้วันสุดท้ายที่ติ๊ก')}
+          </div>
+          ${inputField('ข้อความช่องขวาล่างสุด', 'paySummary.statusFooterText', ps.statusFooterText)}
+        </div>
+      `;
+    }
+
+    function renderPaySummaryPreview() {
+      const p = state.project;
+      const ps = state.paySummary;
+      const stats = getPaySummaryStats();
+
+      let signerName = p.supervisorMainName;
+      let signerRole = p.supervisorMainRole;
+      if (ps.signerMode === 'co') {
+        signerName = p.supervisorCoName;
+        signerRole = p.supervisorCoRole;
+      } else if (ps.signerMode === 'custom') {
+        signerName = ps.customSignerName || '........................................';
+        signerRole = ps.customSignerRole || 'ผู้ควบคุมงาน';
+      }
+
+      const startRangeText = ps.customRangeStart || (stats.firstDateObj ? formatThaiDateFull(stats.firstDateObj) : '........................');
+      const endRangeText = ps.customRangeEnd || (stats.lastDateObj ? formatThaiDateFull(stats.lastDateObj) : '........................');
+
+      const monthTablesHtml = stats.monthStats.map(mo => {
+        const thMonth = THAI_MONTHS[mo.month];
+        const thYear = mo.year + 543;
+        let row1Days = '';
+        let row1Checks = '';
+        for (let d = 1; d <= 20; d++) {
+          const iso = isoOfYmd(mo.year, mo.month, d);
+          const ck = ps.checkedDates[iso];
+          row1Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
+          row1Checks += `<td style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700;">${ck ? '&#8730;' : ''}</td>`;
+        }
+        row1Days += `<td style="border:1px solid #000;"></td>`;
+        row1Checks += `<td style="border:1px solid #000;"></td>`;
+
+        let row2Days = '';
+        let row2Checks = '';
+        for (let i = 1; i <= 19; i++) {
+          const d = 20 + i;
+          if (d <= mo.daysInMonth) {
+            const iso = isoOfYmd(mo.year, mo.month, d);
+            const ck = ps.checkedDates[iso];
+            row2Days += `<td style="text-align:center; border:1px solid #000; padding:1px 0; font-size:13pt;">${d}</td>`;
+            row2Checks += `<td style="text-align:center; border:1px solid #000; padding:1px 0; height:20px; font-size:13pt; color:#2563eb; font-weight:700;">${ck ? '&#8730;' : ''}</td>`;
+          } else {
+            row2Days += `<td style="border:1px solid #000;"></td>`;
+            row2Checks += `<td style="border:1px solid #000;"></td>`;
+          }
+        }
+        // Col 20 = total count, Col 21 = วัน
+        row2Days += `<td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td>`;
+        row2Checks += `<td style="text-align:center; border:1px solid #000; font-size:13.5pt; font-weight:700; color:#2563eb;">${mo.count}</td><td style="text-align:center; border:1px solid #000; font-size:13pt;">วัน</td>`;
+
+        return `
+          <table style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:6px; line-height:1.15;">
+            <tr>
+              <td colspan="21" style="background:#ffe699; border:1px solid #000; padding:2px 8px; font-size:14pt;">
+                <strong>เดือน</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thMonth} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${thYear}
+              </td>
+            </tr>
+            <tr>${row1Days}</tr>
+            <tr>${row1Checks}</tr>
+            <tr>${row2Days}</tr>
+            <tr>${row2Checks}</tr>
+          </table>
+        `;
+      }).join('');
+
+      return `
+        <div class="a4-sheet doc-font" style="padding: 10mm 11mm 10mm 11mm; font-size: 14pt; line-height: 1.2;">
+          <!-- Gray Header Title -->
+          <div style="background:#bfbfbf; border:1px solid #000; text-align:center; font-size:17.5pt; font-weight:700; padding:3px 6px;">
+            สรุปผลการควบคุมงานก่อสร้างประกอบการเบิกค่าตอบแทนผู้ควบคุมงาน
+          </div>
+
+          <!-- Project Info Grid -->
+          <table style="width:100%; border-collapse:collapse; font-size:13.5pt; margin-bottom:6px;">
+            <tr>
+              <td style="border:1px solid #000; padding:2px 6px; width:34%;">คำสั่ง${esc(p.orgName)}ที่ ${esc(p.orderNo)}</td>
+              <td style="border:1px solid #000; padding:2px 6px; width:22%;">ลงวันที่ ${esc(p.orderDate)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">เรื่อง &nbsp;${esc(ps.orderSubject)}</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="border:1px solid #000; padding:2px 6px;">โครงการ &nbsp;${esc(p.projectName)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">${esc(p.location)}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:2px 6px;">สัญญาจ้างเลขที่ &nbsp;&nbsp;${esc(p.contractNo)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">ลงวันที่ &nbsp;&nbsp;${esc(p.contractDate)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">งบประมาณ &nbsp;&nbsp;${esc(p.budget)} &nbsp;&nbsp;บาท</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:2px 6px;">เริ่มต้นสัญญาจ้าง &nbsp;&nbsp;${esc(p.startDate)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">สิ้นสุดสัญญาจ้าง &nbsp;&nbsp;${esc(p.endDate)}</td>
+              <td style="border:1px solid #000; padding:2px 6px;">ผู้รับจ้าง &nbsp;&nbsp;${esc(p.contractor)}</td>
+            </tr>
+          </table>
+
+          <!-- Monthly Tables -->
+          ${monthTablesHtml}
+
+          <!-- Total Actual Working Days -->
+          <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin:6px 0 8px 0; font-size:14.5pt;">
+            <span style="font-weight:600;">รวมปฏิบัติงานจริง</span>
+            <span style="display:inline-block; min-width:86px; text-align:center; border:1.5px solid #000; padding:1px 10px; font-weight:700; color:#2563eb; font-size:15.5pt;">${stats.totalDays}</span>
+            <span>วัน</span>
+          </div>
+
+          <!-- Supervisor Signature -->
+          <div style="display:flex; justify-content:flex-end; padding-right:1.2cm; margin:4px 0 10px 0; font-size:14.5pt;">
+            ${renderOfficialSig({ prefix: 'ลงชื่อ', role: 'ผู้ควบคุมงาน', name: signerName, position: signerRole, lineWidth: '145px', roleWidth: '90px' })}
+          </div>
+
+          <!-- Remarks Box -->
+          <table style="width:100%; border-collapse:collapse; font-size:13.5pt;">
+            <tr>
+              <td colspan="3" style="background:#f8cbad; border:1px solid #000; padding:2px 8px; font-weight:700; text-decoration:underline;">หมายเหตุ</td>
+            </tr>
+            <tr>
+              <td style="width:14%; border-left:1px solid #000;"></td>
+              <td style="width:6%; text-align:center; border:1px solid #000; color:#2563eb; font-weight:700; padding:2px;">&#8730;</td>
+              <td style="border-right:1px solid #000; padding:2px 8px;">หมายถึง มีการปฏิบัติงาน</td>
+            </tr>
+            <tr>
+              <td style="border-left:1px solid #000; border-bottom:1px solid #000;"></td>
+              <td style="border:1px solid #000; padding:2px;">&nbsp;</td>
+              <td style="border-right:1px solid #000; border-bottom:1px solid #000; padding:2px 8px;">หมายถึง ไม่มีการปฏิบัติงาน</td>
+            </tr>
+          </table>
+
+          <!-- Bottom Gray Date Range Strip -->
+          <table style="width:100%; border-collapse:collapse; font-size:13.5pt; margin-top:-1px;">
+            <tr style="background:#d9d9d9;">
+              <td style="border:1px solid #000; text-align:center; padding:3px 6px; width:14%; font-weight:600;">ระยะวันที่</td>
+              <td style="border:1px solid #000; text-align:center; padding:3px 6px; width:28%;">${esc(startRangeText)}</td>
+              <td style="border:1px solid #000; text-align:center; padding:3px 6px; width:10%; font-weight:600;">ถึงวันที่</td>
+              <td style="border:1px solid #000; text-align:center; padding:3px 6px; width:28%;">${esc(endRangeText)}</td>
+              <td style="border:1px solid #000; text-align:center; padding:3px 6px; width:20%; font-weight:600;">${esc(ps.statusFooterText)}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
     // ==================== 9. CM WORK PLAN (BAR CHART & S-CURVE) ====================
     function getCmPresetItems(type, numWeeks) {
       const n = Math.max(2, numWeeks || 10);
@@ -3796,6 +4124,7 @@
 
     function getPreviewHtmlForActiveView() {
       switch (state.activeView) {
+        case 'paySummary': return renderPaySummaryPreview();
         case 'cmPlan': return renderCmPlanPreview();
         case 'daily': return renderDailyPreview();
         case 'weekly': return renderWeeklyPreview();
@@ -3814,6 +4143,9 @@
       switch (state.activeView) {
         case 'home':
           container.innerHTML = renderHomeView();
+          break;
+        case 'paySummary':
+          container.innerHTML = renderSplitLayout(renderPaySummaryEditor(), renderPaySummaryPreview());
           break;
         case 'cmPlan':
           container.innerHTML = renderSplitLayout(renderCmPlanEditor(), renderCmPlanPreview());
@@ -3850,6 +4182,97 @@
 
     function bindDynamicEvents() {
       const container = document.getElementById('appContent');
+
+      // Pay Summary events
+      if (state.activeView === 'paySummary') {
+        container.querySelectorAll('[data-pay-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const iso = btn.dataset.payDay;
+            if (state.paySummary.checkedDates[iso]) {
+              delete state.paySummary.checkedDates[iso];
+            } else {
+              state.paySummary.checkedDates[iso] = true;
+            }
+            saveState();
+            renderContent();
+          });
+        });
+
+        container.querySelectorAll('[data-pay-clear-month]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mIdx = parseInt(btn.dataset.payClearMonth, 10);
+            const mo = state.paySummary.months[mIdx];
+            if (!mo) return;
+            const daysInMonth = new Date(mo.year, mo.month + 1, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+              delete state.paySummary.checkedDates[isoOfYmd(mo.year, mo.month, d)];
+            }
+            saveState();
+            renderContent();
+            showToast('ล้างวันของเดือนนี้แล้ว', 'info');
+          });
+        });
+
+        container.querySelectorAll('[data-pay-del-month]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mIdx = parseInt(btn.dataset.payDelMonth, 10);
+            if (state.paySummary.months.length <= 1) return;
+            state.paySummary.months.splice(mIdx, 1);
+            saveState();
+            renderContent();
+          });
+        });
+
+        const btnSyncDaily = document.getElementById('btnPaySyncDaily');
+        if (btnSyncDaily) {
+          btnSyncDaily.addEventListener('click', () => {
+            const recs = state.daily.records || {};
+            let syncedCount = 0;
+            Object.keys(recs).forEach(iso => {
+              const r = recs[iso];
+              if (r && (String(r.workDone || '').trim() || String(r.materials || '').trim() || String(r.machinery || '').trim())) {
+                state.paySummary.checkedDates[iso] = true;
+                syncedCount++;
+              }
+            });
+            saveState();
+            renderContent();
+            showToast(`ดึงวันที่มีงานจากรายงานประจำวันแล้ว ${syncedCount} วัน`, 'success');
+          });
+        }
+
+        const btnResetMonths = document.getElementById('btnPayResetMonths');
+        if (btnResetMonths) {
+          btnResetMonths.addEventListener('click', () => {
+            state.paySummary.months = buildContractMonthsList();
+            saveState();
+            renderContent();
+            showToast('ตั้งจำนวนเดือนตามช่วงสัญญาจ้างแล้ว', 'success');
+          });
+        }
+
+        const btnAddMonth = document.getElementById('btnPayAddMonth');
+        if (btnAddMonth) {
+          btnAddMonth.addEventListener('click', () => {
+            const months = ensurePaySummaryMonths();
+            const last = months[months.length - 1];
+            const nextDt = new Date(last.year, last.month + 1, 1);
+            months.push({ year: nextDt.getFullYear(), month: nextDt.getMonth() });
+            saveState();
+            renderContent();
+          });
+        }
+
+        const btnClearAll = document.getElementById('btnPayClearAll');
+        if (btnClearAll) {
+          btnClearAll.addEventListener('click', () => {
+            state.paySummary.checkedDates = {};
+            saveState();
+            renderContent();
+            showToast('ล้างเครื่องหมาย √ ทั้งหมดแล้ว', 'info');
+          });
+        }
+      }
 
       // CM Plan events
       if (state.activeView === 'cmPlan') {
