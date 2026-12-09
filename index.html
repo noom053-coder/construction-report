@@ -337,7 +337,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.3 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.4 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -688,138 +688,311 @@
 
     // ==================== CONSTRUCTION WORK KNOWLEDGE BASE ====================
     const WORK_KNOWLEDGE_BASE = [
+      // ===== 1. งานดิน / ปรับพื้นที่ / ขุดลอก =====
       {
-        title: 'งานวางผัง / ปรับพื้นที่',
-        keywords: ['วางผัง', 'ปรับพื้นที่', 'ปักหมุด', 'เคลียร์ริ่ง', 'ถาง', 'ตีผัง', 'แนวเขต'],
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานวางผัง / ถางป่าขุดตอ / ปรับพื้นที่',
+        keywords: ['วางผัง', 'ปรับพื้นที่', 'ปักหมุด', 'เคลียร์ริ่ง', 'ถาง', 'ขุดตอ', 'ตีผัง', 'แนวเขต', 'สำรวจ'],
         materials: ['ไม้หลัก/ไม้ผัง', 'เชือกเอ็น', 'ตะปู', 'ปูนขาวตีแนว', 'สีสเปรย์ทำเครื่องหมาย'],
-        machinery: ['กล้องระดับ / กล้องสำรวจ', 'ตลับเมตร', 'รถแทรกเตอร์ / รถเกลี่ยดิน', 'เครื่องตัดหญ้า / เลื่อยยนต์']
+        machinery: ['กล้องระดับ / กล้องสำรวจ', 'ตลับเมตร', 'รถแทรกเตอร์ / รถเกลี่ยดิน', 'รถแบ็คโฮ', 'เครื่องตัดหญ้า / เลื่อยยนต์']
       },
       {
-        title: 'งานขุดหลุม / ขุดดิน / ฐานราก',
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานขุดหลุม / ขุดดิน / ขุดฐานราก',
         keywords: ['ขุดหลุม', 'ขุดดิน', 'ขุดฐานราก', 'ขุดร่อง', 'ขุดเปิด', 'ขุด'],
-        materials: ['ทรายหยาบรองพื้น', 'คอนกรีตหยาบ (ลีน)', 'เชือกเอ็น/หลักไม้เช็คระดับ', 'แผ่นไม้กันดินพัง (กรณีหลุมลึก)'],
+        materials: ['ทรายหยาบรองพื้น', 'คอนกรีตหยาบ (ลีน)', 'เชือกเอ็น/หลักไม้เช็คระดับ', 'แผ่นไม้/แผ่นเหล็กกันดินพัง'],
         machinery: ['รถแบ็คโฮ / รถขุดดิน', 'รถบรรทุกขนดิน', 'จอบ / เสียม / พลั่ว', 'เครื่องตบดิน', 'ปั๊มน้ำ (กรณีมีน้ำซึม)', 'ตลับเมตร / สายยางระดับน้ำ']
       },
       {
-        title: 'งานเสาเข็ม / ทดสอบดิน',
-        keywords: ['เสาเข็ม', 'ตอกเข็ม', 'เจาะเข็ม', 'ทดสอบดิน', 'รับน้ำหนักบรรทุก', 'ทดสอบการรับน้ำหนัก', 'เจาะสำรวจ'],
-        materials: ['เสาเข็มคอนกรีตอัดแรง / เสาเข็มเจาะ', 'เหล็กเสริมเสาเข็ม', 'คอนกรีตผสมเสร็จ', 'ทรายถมหัวเข็ม'],
-        machinery: ['ปั้นจั่นตอกเสาเข็ม / รถเจาะเสาเข็ม', 'ชุดทดสอบการรับน้ำหนักบรรทุกของดิน', 'เครื่องตัดหัวเสาเข็ม', 'กล้องระดับ']
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานขุดลอกคลอง / ขุดสระ / แก้มลิง / หนองน้ำ',
+        keywords: ['ขุดลอก', 'ขุดสระ', 'แก้มลิง', 'หนองน้ำ', 'ห้วย', 'ลำห้วย', 'ขุดคลอง', 'ลอกคลอง', 'ขุดบ่อดิน'],
+        materials: ['หลักไม้ปักแนวขุดลอก', 'เชือกเอ็นกำหนดแนวลาดตลิ่ง', 'หญ้าแฝก/เมล็ดหญ้าปลูกกันตลิ่ง (ถ้ามี)'],
+        machinery: ['รถแบ็คโฮบูมยาว (Long Boom)', 'รถแบ็คโฮ / รถขุดตีนตะขาบ', 'รถบรรทุก 6 ล้อ / 10 ล้อ ขนดิน', 'รถแทรกเตอร์เกลี่ยคันดิน', 'กล้องระดับ / ไม้สต๊าฟ', 'เครื่องสูบน้ำ']
       },
       {
-        title: 'งานทรายรองพื้น / เทคอนกรีตหยาบ',
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานถมดิน / บดอัดคันทาง / ลูกรัง / หินคลุก',
+        keywords: ['ถมดิน', 'บดอัด', 'ลูกรัง', 'หินคลุก', 'เกลี่ยดิน', 'ปรับระดับ', 'คันทาง', 'ดินถม', 'พื้นทาง'],
+        materials: ['ดินถม', 'ดินลูกรัง', 'หินคลุก', 'ทรายถม', 'น้ำสำหรับพรมบดอัด'],
+        machinery: ['รถบรรทุก 6 ล้อ / 10 ล้อ', 'รถแบ็คโฮ / รถตักล้อยาง', 'รถเกรดเดอร์ (Grader)', 'รถบดสั่นสะเทือน (Roller)', 'เครื่องตบดิน', 'รถบรรทุกน้ำ']
+      },
+      {
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานเสาเข็ม / ทดสอบดิน / ทดสอบความแน่น (Field Density)',
+        keywords: ['เสาเข็ม', 'ตอกเข็ม', 'เจาะเข็ม', 'ทดสอบดิน', 'รับน้ำหนักบรรทุก', 'ทดสอบความแน่น', 'field density', 'cbr', 'เจาะสำรวจ'],
+        materials: ['เสาเข็มคอนกรีตอัดแรง / เสาเข็มเจาะ', 'เหล็กเสริมเสาเข็ม', 'คอนกรีตผสมเสร็จ', 'ทรายมาตรฐานทดสอบความแน่น'],
+        machinery: ['ปั้นจั่นตอกเสาเข็ม / รถเจาะเสาเข็ม', 'ชุดทดสอบการรับน้ำหนักบรรทุกของดิน', 'ชุดทดสอบความแน่นดิน (Sand Cone)', 'เครื่องตัดหัวเสาเข็ม', 'กล้องระดับ']
+      },
+      {
+        group: 'งานดิน / ขุดลอก',
+        title: 'งานรื้อถอน / ทำความสะอาด / ขนย้ายเศษวัสดุ',
+        keywords: ['รื้อถอน', 'ทุบ', 'สกัด', 'ทำความสะอาด', 'เก็บงาน', 'ขนย้าย', 'ส่งมอบ'],
+        materials: ['ถุงกระสอบบรรจุเศษวัสดุ', 'น้ำสะอาดสำหรับล้างทำความสะอาด', 'ผ้าใบกันฝุ่น'],
+        machinery: ['รถแบ็คโฮติดหัวแย็ก (Breaker)', 'สกัดไฟฟ้า (แย็กปูน)', 'รถบรรทุกขนเศษวัสดุ', 'เครื่องฉีดน้ำแรงดันสูง', 'ค้อนปอนด์ / ชะแลง / พลั่ว']
+      },
+
+      // ===== 2. งานชลประทาน / แหล่งน้ำ / ป้องกันตลิ่ง =====
+      {
+        group: 'งานชลประทาน',
+        title: 'งานฝายน้ำล้น / ฝาย คสล. / ฝายชะลอน้ำ / ฝายดินซีเมนต์',
+        keywords: ['ฝาย', 'ชลประทาน', 'ชล', 'ฝายน้ำล้น', 'ฝายชะลอน้ำ', 'ฝายดินซีเมนต์', 'ทำนบดิน', 'สันฝาย'],
+        materials: ['คอนกรีตผสมเสร็จ / ปูนซีเมนต์ปอร์ตแลนด์', 'เหล็กเส้นเสริมคอนกรีต', 'หินใหญ่ / หินเรียง', 'กระสอบทรายทำทำนบกั้นน้ำ', 'แผ่นยางกันซึม (Water Stop)', 'ไม้แบบ / แบบเหล็ก'],
+        machinery: ['รถแบ็คโฮ', 'เครื่องสูบน้ำ / ปั๊มไดโว่', 'เครื่องผสมคอนกรีต / รถโม่ปูน', 'เครื่องจี้คอนกรีต', 'เครื่องตบดิน', 'กล้องระดับ']
+      },
+      {
+        group: 'งานชลประทาน',
+        title: 'งานคลองส่งน้ำ / ดาดคอนกรีตคลอง / รางส่งน้ำ',
+        keywords: ['คลองส่งน้ำ', 'ดาดคอนกรีต', 'รางส่งน้ำ', 'เหมือง', 'ลำเหมือง', 'คูส่งน้ำ', 'คลองดาด'],
+        materials: ['คอนกรีตผสมเสร็จ / ปูน-หิน-ทราย', 'เหล็กตะแกรง (Wire Mesh) / เหล็กเส้น', 'ทรายหยาบรองพื้น', 'แผ่นโฟม/ยางหยอดรอยต่อ (Joint Filler)', 'ไม้แบบ / แบบเหล็ก'],
+        machinery: ['รถแบ็คโฮแต่งลาดคลอง', 'เครื่องผสมคอนกรีต / รถโม่ปูน', 'เครื่องจี้คอนกรีต', 'เกรียงไม้ / เกรียงเหล็ก / สามเหลี่ยมปาดปูน', 'กล้องระดับ', 'เครื่องตัดคอนกรีต']
+      },
+      {
+        group: 'งานชลประทาน',
+        title: 'งานป้องกันตลิ่ง / เขื่อนเรียงหิน / กล่องเกเบี้ยน (Gabion)',
+        keywords: ['ป้องกันตลิ่ง', 'เขื่อน', 'เรียงหิน', 'เกเบี้ยน', 'gabion', 'แมทเทรส', 'mattress', 'riprap', 'หินใหญ่', 'กันตลิ่ง', 'ตลิ่ง'],
+        materials: ['กล่องลวดตาข่ายเกเบี้ยน / แมทเทรสเคลือบ PVC', 'หินใหญ่ / หินเรียงขนาดตามแบบ', 'แผ่นใยสังเคราะห์ (Geotextile)', 'ลวดผูกกล่องเกเบี้ยน', 'เสาเข็มไม้/เสาเข็ม คสล. กันตลิ่ง'],
+        machinery: ['รถแบ็คโฮ / รถขุด', 'รถบรรทุกขนหินใหญ่', 'คีมดึงลวด / คีมผูกเกเบี้ยน', 'ปั้นจั่นตอกเข็ม (กรณีตอกเข็ม)', 'กล้องระดับ', 'เครื่องสูบน้ำ']
+      },
+      {
+        group: 'งานชลประทาน',
+        title: 'งานประตูระบายน้ำ / บานระบายน้ำ / ทรบ. (ท่อระบายน้ำชลประทาน)',
+        keywords: ['ประตูระบายน้ำ', 'บานระบาย', 'ทรบ', 'ท่อรับน้ำ', 'กว้าน', 'ฝาปิดเปิดน้ำ', 'ประตูน้ำ'],
+        materials: ['บานเหล็กประตูระบายน้ำพร้อมชุดกว้านเกลียว', 'แผ่นยางกันซึมรอบบาน', 'คอนกรีตเสริมเหล็ก / เหล็กเส้น', 'สีกันสนิมอีพ็อกซี่ (Epoxy)', 'จาระบีหล่อลื่น'],
+        machinery: ['รถเครน / รอกโซ่ยกบานประตู', 'ตู้เชื่อมไฟฟ้า', 'เครื่องเจียร / สว่านไฟฟ้า', 'เครื่องสูบน้ำ', 'ประแจชุด']
+      },
+      {
+        group: 'งานชลประทาน',
+        title: 'งานท่อลอดเหลี่ยม (Box Culvert) / สะพานท่อลอด',
+        keywords: ['ท่อลอด', 'box culvert', 'บ็อกซ์คัลเวิร์ต', 'ท่อเหลี่ยม', 'กำแพงปีก'],
+        materials: ['ท่อลอดเหลี่ยม คสล. สำเร็จรูป (หรือคอนกรีตหล่อในที่)', 'ทรายหยาบ / หินคลุกรองพื้น', 'ปูนมอร์ต้า / ยางกันซึมรอยต่อ', 'เหล็กเส้นเสริมกำแพงปีก'],
+        machinery: ['รถเครนยกท่อลอดเหลี่ยม', 'รถแบ็คโฮขุดเปิดร่อง', 'เครื่องตบดิน', 'เครื่องสูบน้ำ', 'กล้องระดับ']
+      },
+
+      // ===== 3. งานเจาะบ่อบาดาล / ระบบประปาหมู่บ้าน / โซลาร์เซลล์ =====
+      {
+        group: 'งานเจาะบ่อ / ประปา',
+        title: 'งานเจาะบ่อบาดาล / พัฒนาบ่อ / ทดสอบปริมาณน้ำ (Pumping Test)',
+        keywords: ['เจาะบ่อ', 'บ่อบาดาล', 'บาดาล', 'พัฒนาบ่อ', 'เป่าล้างบ่อ', 'pumping test', 'สูบทดสอบ', 'ท่อกรุบ่อ', 'ท่อเซาะร่อง'],
+        materials: ['ท่อกรุบ่อ PVC / ท่อเหล็กอาบสังกะสี', 'ท่อเซาะร่อง (Screen Pipe)', 'กรวดกรองน้ำขนาดคัดเกรด (Gravel Pack)', 'โคลนเจาะเบนโทไนท์ (Bentonite)', 'ปูนซีเมนต์เทผนึกปากบ่อ (Sanitary Seal)', 'ฝาปิดปากบ่อบาดาล'],
+        machinery: ['รถเจาะบ่อบาดาล (แบบโรตารี่ / กระแทกลม)', 'เครื่องอัดลม (Air Compressor) เป่าล้างพัฒนาบ่อ', 'เครื่องสูบน้ำทดสอบปริมาณน้ำ (Submersible Test Pump)', 'เครื่องวัดระดับน้ำในบ่อ (Water Level Meter)', 'ถังตวงวัดอัตราการไหล (V-Notch)', 'รถบรรทุกน้ำ']
+      },
+      {
+        group: 'งานเจาะบ่อ / ประปา',
+        title: 'งานระบบประปาหมู่บ้าน / หอถังสูง / ถังกรองน้ำ',
+        keywords: ['ประปาหมู่บ้าน', 'หอถัง', 'ถังสูง', 'ถังกรอง', 'ถังตกตะกอน', 'ถังน้ำใส', 'ระบบประปา', 'ถังแชมเปญ'],
+        materials: ['ถังเหล็กหอถังสูง / ถังไฟเบอร์กลาส', 'สารกรองน้ำ (ทรายกรอง / แอนทราไซท์ / แมงกานีส / กรวด)', 'ท่อเหล็กอาบสังกะสี / ท่อ PVC และวาล์วประตูน้ำ', 'สีกันสนิมอีพ็อกซี่ (Food Grade)', 'คลอรีนฆ่าเชื้อและชุดจ่ายคลอรีน'],
+        machinery: ['รถเครนยกประกอบหอถัง', 'ตู้เชื่อมไฟฟ้า', 'นั่งร้านและเข็มขัดนิรภัย', 'เครื่องเจียร / สว่านไฟฟ้า', 'ประแจคอม้า / ประแจแหวน']
+      },
+      {
+        group: 'งานเจาะบ่อ / ประปา',
+        title: 'งานวางท่อเมนประปา (HDPE / PVC / เหล็ก)',
+        keywords: ['วางท่อประปา', 'ท่อเมน', 'hdpe', 'เชื่อมท่อ', 'ประสานท่อ', 'ฝังท่อ', 'ท่อส่งน้ำ'],
+        materials: ['ท่อ HDPE / ท่อ PVC ชั้น 8.5-13.5 / ท่อเหล็ก', 'ข้อต่อ ข้องอ สามทาง หน้าแปลน และประตูน้ำ', 'ทรายหยาบรองพื้นและกลบหลังท่อ', 'เทปเตือนแนวท่อประปา', 'น้ำยาประสานท่อ / เทปพันเกลียว'],
+        machinery: ['รถแบ็คโฮขุดร่องวางท่อ', 'เครื่องเชื่อมท่อ HDPE (Butt Fusion)', 'เครื่องตัดท่อ / กรรไกรตัดท่อ', 'เครื่องตบดินกลบหลังท่อ', 'ปั๊มทดสอบแรงดันท่อ (Pressure Test Pump)']
+      },
+      {
+        group: 'งานเจาะบ่อ / ประปา',
+        title: 'งานติดตั้งเครื่องสูบน้ำบาดาล / ระบบโซลาร์เซลล์สูบน้ำ',
+        keywords: ['โซลาร์เซลล์', 'โซล่าเซลล์', 'solar', 'ซับเมิร์ส', 'ปั๊มบาดาล', 'เครื่องสูบน้ำ', 'แผงโซลาร์', 'อินเวอร์เตอร์'],
+        materials: ['เครื่องสูบน้ำบาดาล (Submersible Pump)', 'แผงโซลาร์เซลล์และโครงเหล็กกัลวาไนซ์รองรับแผง', 'ตู้ควบคุม / อินเวอร์เตอร์ (Solar Pump Inverter)', 'สายไฟใต้น้ำและสายไฟ PV พร้อมท่อร้อยสาย', 'สลิงสแตนเลสยึดปั๊มและเช็ควาล์ว', 'แท่งหลักดิน (Ground Rod)'],
+        machinery: ['สามขาพร้อมรอกโซ่หย่อนปั๊มบาดาล', 'ตู้เชื่อมไฟฟ้า / สว่านไร้สาย', 'แคลมป์มิเตอร์ / มัลติมิเตอร์วัดไฟ', 'ประแจคอม้า / เครื่องมือช่างไฟฟ้า']
+      },
+
+      // ===== 4. งานทาง / ถนน / สะพาน / จราจร =====
+      {
+        group: 'งานถนน / สะพาน',
+        title: 'งานถนน คสล. / เทคอนกรีตผิวจราจร / ตัดรอยต่อ',
+        keywords: ['ถนน คสล', 'ถนนคอนกรีต', 'ผิวจราจร', 'ตัดรอยต่อ', 'หยอดยาง', 'dowel', 'tie bar', 'ไหล่ทาง'],
+        materials: ['คอนกรีตผสมเสร็จ (กำลังอัดตามแบบ)', 'เหล็กตะแกรง Wire Mesh / เหล็ก Dowel Bar & Tie Bar', 'ทรายหยาบรองพื้น / แผ่นพลาสติกปูรอง', 'น้ำยาบ่มคอนกรีต / กระสอบป่าน', 'ยางแอสฟัลต์หยอดรอยต่อ (Joint Sealer)'],
+        machinery: ['รถโม่คอนกรีตผสมเสร็จ', 'แบบเหล็กข้างถนน', 'เครื่องจี้คอนกรีต / คานสั่นสะเทือนปาดหน้าปูน', 'เครื่องตัดคอนกรีต (Concrete Cutter)', 'กาต้มและหยอดยางรอยต่อ', 'แปรงกวาดผิวหยาบ (Broom Finish)']
+      },
+      {
+        group: 'งานถนน / สะพาน',
+        title: 'งานถนนลาดยาง (AC / Cape Seal / Surface Treatment / Prime Coat)',
+        keywords: ['ลาดยาง', 'แอสฟัลต์', 'asphalt', 'cape seal', 'prime coat', 'tack coat', 'ปูยาง', 'ซ่อมผิวจราจร', 'ปะซ่อม'],
+        materials: ['แอสฟัลต์ติกคอนกรีต (AC)', 'ยางแอสฟัลต์น้ำ Prime Coat (CSS-1) / Tack Coat', 'หินเกล็ดเบอร์ต่างๆ (กรณี Surface / Cape Seal)', 'น้ำมันดีเซลทำความสะอาดผิว'],
+        machinery: ['รถปูยางแอสฟัลต์ (Asphalt Paver)', 'รถพ่นยางแอสฟัลต์', 'รถบดล้อเหล็กและรถบดล้อยาง', 'รถบรรทุกขนยางแอสฟัลต์', 'รถกวาดฝุ่น / เครื่องเป่าลม', 'เครื่องวัดอุณหภูมิยางแอสฟัลต์']
+      },
+      {
+        group: 'งานถนน / สะพาน',
+        title: 'งานสะพาน คสล. / ตอม่อสะพาน / คอสะพาน / ราวสะพาน',
+        keywords: ['สะพาน', 'คอสะพาน', 'ราวสะพาน', 'คานสะพาน', 'ตอม่อสะพาน', 'แผ่นพื้นสะพาน'],
+        materials: ['คอนกรีตผสมเสร็จกำลังอัดสูง', 'เหล็กข้ออ้อย SD40 / เหล็กปลอก', 'แผ่นยางรองคานสะพาน (Bearing Pad)', 'ท่อระบายน้ำพื้นสะพาน PVC', 'แบบหล่อเหล็กและนั่งร้านรับน้ำหนักสูง'],
+        machinery: ['รถเครนยกคาน/แผ่นพื้นสะพาน', 'ปั้นจั่นตอกเสาเข็มสะพาน', 'รถปั๊มคอนกรีต / รถโม่ปูน', 'เครื่องจี้คอนกรีต', 'กล้องระดับ / กล้องโททัลสเตชั่น']
+      },
+      {
+        group: 'งานถนน / สะพาน',
+        title: 'งานวางท่อระบายน้ำ คสล. / บ่อพัก / รางวี / ขอบคันหิน',
+        keywords: ['ท่อระบายน้ำ', 'บ่อพัก', 'รางวี', 'คันหิน', 'ขอบคันหิน', 'รางระบายน้ำ', 'ฝาบ่อพัก'],
+        materials: ['ท่อระบายน้ำ คสล. มอก. (ชั้น 2 / ชั้น 3)', 'บ่อพัก คสล. และฝาปิดบ่อพัก', 'หินคลุก / ทรายหยาบรองพื้นท่อ', 'ปูนซีเมนต์และทรายยาแนวรอยต่อท่อ', 'แท่งขอบคันหิน คสล.'],
+        machinery: ['รถแบ็คโฮขุดร่องและยกวางท่อ', 'เครื่องตบดิน', 'เครื่องผสมปูน', 'กล้องระดับเช็คความลาดเอียงท่อ', 'ปั๊มน้ำ (กรณีมีน้ำขังในร่อง)']
+      },
+      {
+        group: 'งานถนน / สะพาน',
+        title: 'งานจราจร / ตีเส้น / ป้ายจราจร / การ์ดเรล / ไฟส่องสว่างถนน',
+        keywords: ['ตีเส้น', 'จราจร', 'ป้ายจราจร', 'การ์ดเรล', 'guardrail', 'ราวกันอันตราย', 'ไฟถนน', 'เสาไฟ', 'โคมไฟถนน'],
+        materials: ['สีเทอร์โมพลาสติกและลูกแก้วสะท้อนแสง', 'แผ่นการ์ดเรล เสา และน็อตยึด', 'ป้ายจราจรสะท้อนแสงและเสาเหล็ก', 'เสาไฟกิ่ง / โคมไฟถนน LED / โซลาร์เซลล์', 'คอนกรีตเทฐานรากเสาไฟ'],
+        machinery: ['เครื่องต้มและรถตีเส้นจราจรเทอร์โมพลาสติก', 'เครื่องเป่าฝุ่นทำความสะอาดผิวถนน', 'รถกระเช้าติดตั้งเสาไฟ / โคมไฟ', 'สว่าน / บล็อกลมขันน็อตการ์ดเรล']
+      },
+
+      // ===== 5. งานอาคาร / โครงสร้าง / สถาปัตยกรรม / ระบบประกอบอาคาร =====
+      {
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานทรายรองพื้น / เทคอนกรีตหยาบ (ลีน)',
         keywords: ['ทรายรองพื้น', 'คอนกรีตหยาบ', 'เทลีน', 'รองพื้น'],
         materials: ['ทรายหยาบ', 'ปูนซีเมนต์ปอร์ตแลนด์', 'หินย่อยเบอร์ 1-2', 'น้ำสะอาด'],
         machinery: ['เครื่องตบดิน', 'เครื่องผสมคอนกรีต (โม่ปูน)', 'รถเข็นปูน', 'เกรียง / พลั่ว / ระดับน้ำ']
       },
       {
-        title: 'งานผูกเหล็ก / เหล็กเสริม',
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานผูกเหล็ก / เหล็กเสริมโครงสร้าง',
         keywords: ['ผูกเหล็ก', 'เหล็กเสริม', 'ดัดเหล็ก', 'ตัดเหล็ก', 'ตะแกรงเหล็ก', 'เหล็กฐานราก', 'เหล็กตอม่อ', 'เหล็กเสา', 'เหล็กคาน', 'เหล็กพื้น', 'ไวร์เมช'],
         materials: ['เหล็กเส้นกลม (SR24)', 'เหล็กข้ออ้อย (SD40)', 'ลวดผูกเหล็กเบอร์ 18', 'ลูกปูนหนุนเหล็ก', 'เหล็กตะแกรงสำเร็จรูป (Wire Mesh)'],
         machinery: ['เครื่องตัดเหล็ก / กรรไกรตัดเหล็ก', 'แท่นดัดเหล็ก / ประแจดัดเหล็ก', 'คีมผูกเหล็ก / ตะขอผูกเหล็ก', 'ตลับเมตร']
       },
       {
-        title: 'งานไม้แบบ / ประกอบแบบหล่อ / ค้ำยัน',
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานไม้แบบ / ประกอบแบบหล่อ / ค้ำยัน / นั่งร้าน',
         keywords: ['ไม้แบบ', 'แบบหล่อ', 'เข้าแบบ', 'ตั้งแบบ', 'ถอดแบบ', 'ค้ำยัน', 'นั่งร้าน'],
         materials: ['ไม้อัดเคลือบฟิล์ม / แบบเหล็ก', 'ไม้คร่าว / ไม้ค้ำยัน', 'ตะปูตอกไม้', 'น้ำมันทาแบบ', 'ลวดรัดแบบ / เหล็กยึดแบบ'],
         machinery: ['เลื่อยวงเดือนไฟฟ้า', 'ค้อน / ชะแลง', 'สว่านไฟฟ้า', 'นั่งร้านเหล็กและอุปกรณ์ค้ำยัน', 'ระดับน้ำ / ลูกดิ่ง']
       },
       {
-        title: 'งานเทคอนกรีตโครงสร้าง / พื้น / ถนน',
-        keywords: ['เทคอนกรีต', 'เทปูน', 'เทฐานราก', 'เทตอม่อ', 'เทเสา', 'เทคาน', 'เทพื้น', 'เททับหลัง', 'เทเอ็น', 'เทถนน', 'คอนกรีตผสมเสร็จ'],
-        materials: ['คอนกรีตผสมเสร็จ (หรือปูนซีเมนต์ + หิน + ทรายหยาบ + น้ำสะอาด)', 'น้ำยาบ่มคอนกรีต / กระสอบป่านชุ่มน้ำ', 'พลาสติกรองพื้น (กรณีเทพื้น/ถนน)'],
-        machinery: ['รถโม่คอนกรีตผสมเสร็จ (หรือเครื่องโม่ปูน)', 'เครื่องจี้คอนกรีต (เขย่าปูน)', 'รถเข็นปูน / ถังปูน', 'สามเหลี่ยมปาดปูน / เกรียงไม้ / เกรียงเหล็ก', 'เครื่องขัดมันพื้น']
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานเทคอนกรีตโครงสร้าง / เก็บลูกปูนทดสอบ',
+        keywords: ['เทคอนกรีต', 'เทปูน', 'เทฐานราก', 'เทตอม่อ', 'เทเสา', 'เทคาน', 'เทพื้น', 'เททับหลัง', 'เทเอ็น', 'คอนกรีตผสมเสร็จ', 'ลูกปูน', 'สลัมพ์'],
+        materials: ['คอนกรีตผสมเสร็จ (หรือปูนซีเมนต์ + หิน + ทรายหยาบ + น้ำสะอาด)', 'น้ำยาบ่มคอนกรีต / กระสอบป่านชุ่มน้ำ', 'พลาสติกรองพื้น'],
+        machinery: ['รถโม่คอนกรีตผสมเสร็จ (หรือเครื่องโม่ปูน)', 'เครื่องจี้คอนกรีต (เขย่าปูน)', 'ชุดกรวยวัดค่ายุบตัว (Slump Cone) และแบบหล่อลูกปูน', 'รถเข็นปูน / ถังปูน', 'สามเหลี่ยมปาดปูน / เกรียงไม้ / เกรียงเหล็ก', 'เครื่องขัดมันพื้น']
       },
       {
-        title: 'งานถมดิน / บดอัด / ลูกรัง / หินคลุก',
-        keywords: ['ถมดิน', 'บดอัด', 'ลูกรัง', 'หินคลุก', 'เกลี่ยดิน', 'ปรับระดับ'],
-        materials: ['ดินถม', 'ดินลูกรัง', 'หินคลุก', 'น้ำสำหรับพรมบดอัด'],
-        machinery: ['รถบรรทุก 6 ล้อ / 10 ล้อ', 'รถแบ็คโฮ / รถตัก', 'รถเกรดเดอร์', 'รถบดสั่นสะเทือน / เครื่องตบดิน', 'รถบรรทุกน้ำ']
-      },
-      {
-        title: 'งานก่ออิฐ / ก่อผนัง',
-        keywords: ['ก่ออิฐ', 'ก่อผนัง', 'อิฐมอญ', 'อิฐบล็อก', 'อิฐมวลเบา'],
-        materials: ['อิฐมอญ / อิฐบล็อก / อิฐมวลเบา', 'ปูนซีเมนต์ก่อ', 'ทรายหยาบ / ทรายละเอียด', 'น้ำสะอาด', 'เหล็กหนวดกุ้ง'],
-        machinery: ['เครื่องผสมปูน (โม่ปูน)', 'เกรียงก่ออิฐ / กระบะปูน', 'ระดับน้ำ / ลูกดิ่ง / เชือกเอ็น', 'นั่งร้าน', 'เครื่องตัดอิฐ (ลูกหมู)']
-      },
-      {
-        title: 'งานฉาบปูน / จับเซี้ยม',
-        keywords: ['ฉาบปูน', 'ฉาบผนัง', 'จับเซี้ยม', 'สกิมโค้ท', 'ฉาบ'],
-        materials: ['ปูนซีเมนต์ฉาบ', 'ทรายละเอียด', 'น้ำสะอาด', 'เซี้ยม PVC', 'น้ำยาประสานคอนกรีต / ตาข่ายกรงไก่'],
-        machinery: ['เครื่องผสมปูน', 'เกรียงฉาบ / เกรียงไม้ / ฟองน้ำ', 'สามเหลี่ยมปาดปูน', 'นั่งร้าน', 'ระดับน้ำ']
-      },
-      {
-        title: 'งานโครงหลังคา / งานเหล็ก / เชื่อมเหล็ก',
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานโครงหลังคา / งานโครงสร้างเหล็ก / เชื่อมเหล็ก',
         keywords: ['โครงหลังคา', 'เชื่อมเหล็ก', 'โครงเหล็ก', 'อะเส', 'จันทัน', 'แป', 'โครงถัก', 'ทรัส', 'ทาสีกันสนิมเหล็ก'],
-        materials: ['เหล็กกล่อง / เหล็กตัวซี / เหล็กฉาก', 'ลวดเชื่อมไฟฟ้า', 'แผ่นเหล็กเพลท / พุกเหล็ก', 'สีรองพื้นกันสนิม', 'ทินเนอร์'],
-        machinery: ['ตู้เชื่อมไฟฟ้า', 'ไฟเบอร์ตัดเหล็ก / เครื่องเจียร (ลูกหมู)', 'รอกโซ่ / เครนยกโครงเหล็ก', 'นั่งร้าน', 'แปรงทาสี / เครื่องพ่นสี']
+        materials: ['เหล็กกล่อง / เหล็กตัวซี / เหล็กฉาก / เหล็กไอบีม', 'ลวดเชื่อมไฟฟ้า', 'แผ่นเหล็กเพลท / พุกเหล็ก / สลักเกลียว', 'สีรองพื้นกันสนิม', 'ทินเนอร์'],
+        machinery: ['ตู้เชื่อมไฟฟ้า', 'ไฟเบอร์ตัดเหล็ก / เครื่องเจียร (ลูกหมู)', 'รอกโซ่ / รถเครนยกโครงเหล็ก', 'นั่งร้าน', 'แปรงทาสี / เครื่องพ่นสี']
       },
       {
+        group: 'งานอาคาร / สถาปัตย์',
         title: 'งานมุงหลังคา / ครอบหลังคา / รางน้ำ',
         keywords: ['มุงหลังคา', 'เมทัลชีท', 'กระเบื้องหลังคา', 'ครอบสัน', 'เชิงชาย', 'รางน้ำ', 'ฉนวนกันความร้อน'],
         materials: ['แผ่นหลังคาเมทัลชีท / กระเบื้องลอนคู่', 'สกรูปลายสว่านพร้อมแหวนยาง', 'ครอบสัน / ครอบข้าง', 'ไม้เชิงชายไฟเบอร์ซีเมนต์', 'ซิลิโคนกันรั่ว'],
         machinery: ['สว่านไฟฟ้า / สว่านไร้สายยิงสกรู', 'กรรไกรตัดเหล็ก / เครื่องเจียร', 'นั่งร้าน / บันได / เข็มขัดนิรภัย']
       },
       {
-        title: 'งานฝ้าเพดาน',
-        keywords: ['ฝ้าเพดาน', 'ฝ้าฉาบเรียบ', 'ฝ้าทีบาร์', 'โครงคร่าว', 'ยิปซั่ม'],
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานก่ออิฐ / ก่อผนัง',
+        keywords: ['ก่ออิฐ', 'ก่อผนัง', 'อิฐมอญ', 'อิฐบล็อก', 'อิฐมวลเบา'],
+        materials: ['อิฐมอญ / อิฐบล็อก / อิฐมวลเบา', 'ปูนซีเมนต์ก่อ', 'ทรายหยาบ / ทรายละเอียด', 'น้ำสะอาด', 'เหล็กหนวดกุ้ง'],
+        machinery: ['เครื่องผสมปูน (โม่ปูน)', 'เกรียงก่ออิฐ / กระบะปูน', 'ระดับน้ำ / ลูกดิ่ง / เชือกเอ็น', 'นั่งร้าน', 'เครื่องตัดอิฐ (ลูกหมู)']
+      },
+      {
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานฉาบปูน / จับเซี้ยม / สกิมโค้ท',
+        keywords: ['ฉาบปูน', 'ฉาบผนัง', 'จับเซี้ยม', 'สกิมโค้ท', 'ฉาบ'],
+        materials: ['ปูนซีเมนต์ฉาบ', 'ทรายละเอียด', 'น้ำสะอาด', 'เซี้ยม PVC', 'น้ำยาประสานคอนกรีต / ตาข่ายกรงไก่'],
+        machinery: ['เครื่องผสมปูน', 'เกรียงฉาบ / เกรียงไม้ / ฟองน้ำ', 'สามเหลี่ยมปาดปูน', 'นั่งร้าน', 'ระดับน้ำ']
+      },
+      {
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานฝ้าเพดาน / ผนังเบา',
+        keywords: ['ฝ้าเพดาน', 'ฝ้าฉาบเรียบ', 'ฝ้าทีบาร์', 'โครงคร่าว', 'ยิปซั่ม', 'ผนังเบา', 'สมาร์ทบอร์ด'],
         materials: ['แผ่นยิปซั่มบอร์ด / แผ่นสมาร์ทบอร์ด', 'โครงคร่าวเหล็กชุบสังกะสี (ซีลายน์/ทีบาร์)', 'ลวดแขวนและสปริงล็อก', 'สกรูเกลียวปล่อย', 'ผ้าเทปและปูนฉาบรอยต่อ'],
         machinery: ['สว่านไฟฟ้าไร้สาย', 'เลเซอร์วัดระดับ', 'กรรไกรตัดโครงคร่าว', 'นั่งร้าน', 'เกรียงโป๊ว']
       },
       {
-        title: 'งานปูกระเบื้อง / งานพื้น',
-        keywords: ['ปูกระเบื้อง', 'กระเบื้อง', 'ยาแนว', 'ขัดมัน', 'หินขัด'],
-        materials: ['กระเบื้องพื้น / กระเบื้องผนัง', 'ปูนกาวซีเมนต์ (หรือปูนทราย)', 'กาวยาแนว', 'คิ้วกระเบื้อง', 'น้ำสะอาด'],
-        machinery: ['แท่นตัดกระเบื้อง / เครื่องเจียรติดใบตัดเพชร', 'เกรียงหวีปาดปูนกาว', 'ค้อนยาง', 'ระดับน้ำ / สายยางระดับน้ำ', 'สว่านปั่นปูนกาว']
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานปูกระเบื้อง / หินขัด / ปูบล็อกตัวหนอน',
+        keywords: ['ปูกระเบื้อง', 'กระเบื้อง', 'ยาแนว', 'ขัดมัน', 'หินขัด', 'ตัวหนอน', 'บล็อกปูพื้น', 'บล็อกประสาน'],
+        materials: ['กระเบื้องพื้น / ผนัง / บล็อกตัวหนอน', 'ปูนกาวซีเมนต์ (หรือทรายหยาบสำหรับปูตัวหนอน)', 'กาวยาแนว', 'คิ้วกระเบื้อง', 'น้ำสะอาด'],
+        machinery: ['แท่นตัดกระเบื้อง / เครื่องเจียรใบตัดเพชร', 'เกรียงหวีปาดปูนกาว', 'ค้อนยาง', 'เครื่องตบดินแผ่น (กรณีปูบล็อกตัวหนอน)', 'ระดับน้ำ / สายยางระดับน้ำ']
       },
       {
-        title: 'งานประตู / หน้าต่าง / กระจก',
-        keywords: ['ประตู', 'หน้าต่าง', 'วงกบ', 'กระจก', 'อะลูมิเนียม', 'บานพับ', 'ลูกบิด'],
-        materials: ['บานประตู / หน้าต่าง', 'วงกบไม้ / วงกบอะลูมิเนียม / UPVC', 'บานพับ / ลูกบิด / กลอน', 'ซิลิโคน / แด๊ปอุดรอยต่อ', 'พุกและสกรูยึด'],
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานประตู / หน้าต่าง / กระจก / เหล็กดัด',
+        keywords: ['ประตู', 'หน้าต่าง', 'วงกบ', 'กระจก', 'อะลูมิเนียม', 'บานพับ', 'ลูกบิด', 'เหล็กดัด'],
+        materials: ['บานประตู / หน้าต่าง', 'วงกบไม้ / อะลูมิเนียม / UPVC', 'บานพับ / ลูกบิด / กลอน / โช้คอัพ', 'ซิลิโคน / แด๊ปอุดรอยต่อ', 'พุกและสกรูยึด'],
         machinery: ['สว่านไฟฟ้า / สว่านโรตารี่', 'ระดับน้ำ', 'กบไสไม้ไฟฟ้า / สิ่ว', 'ปืนยิงซิลิโคน']
       },
       {
-        title: 'งานทาสี',
+        group: 'งานอาคาร / สถาปัตย์',
+        title: 'งานทาสีอาคาร / งานสีกันสนิม',
         keywords: ['ทาสี', 'สีรองพื้น', 'สีน้ำ', 'สีน้ำมัน', 'ขัดสี', 'โป๊วสี'],
         materials: ['สีรองพื้นปูนใหม่ / ปูนเก่า', 'สีน้ำอะคริลิกภายนอก-ภายใน', 'สีน้ำมัน / ทินเนอร์', 'เคมีโป๊วผนัง', 'กระดาษทราย', 'เทปกระดาษกันเปื้อน'],
         machinery: ['ลูกกลิ้งทาสีพร้อมด้ามต่อ', 'แปรงทาสี', 'ถาดสี / เกรียงโป๊ว', 'นั่งร้าน / บันได', 'เครื่องพ่นสี (ถ้ามี)']
       },
       {
-        title: 'งานระบบไฟฟ้า',
-        keywords: ['ไฟฟ้า', 'เดินสาย', 'ร้อยท่อ', 'โคมไฟ', 'ปลั๊ก', 'สวิตช์', 'ตู้ไฟ', 'เบรกเกอร์', 'หลักดิน'],
-        materials: ['สายไฟฟ้า (THW / VAF / NYY)', 'ท่อร้อยสายไฟ PVC / EMT และข้อต่อ', 'บล็อกฝัง / สวิตช์ / เต้ารับ', 'โคมไฟและหลอด LED', 'ตู้คอนซูมเมอร์ยูนิตและเบรกเกอร์', 'เทปพันสายไฟ'],
-        machinery: ['สว่านเจาะกระแทก', 'เครื่องกรีดผนัง (กรณีฝังท่อ)', 'คีมตัด/ปอกสายไฟ / ไขควง', 'มัลติมิเตอร์ / ไขควงวัดไฟ', 'บันได / นั่งร้าน']
+        group: 'งานระบบอาคาร',
+        title: 'งานระบบไฟฟ้าอาคาร / ตู้ MDB / เดินสาย',
+        keywords: ['ไฟฟ้า', 'เดินสาย', 'ร้อยท่อ', 'โคมไฟ', 'ปลั๊ก', 'สวิตช์', 'ตู้ไฟ', 'เบรกเกอร์', 'หลักดิน', 'mdb', 'แอร์', 'ปรับอากาศ'],
+        materials: ['สายไฟฟ้า (THW / VAF / NYY)', 'ท่อร้อยสายไฟ PVC / EMT และข้อต่อ', 'บล็อกฝัง / สวิตช์ / เต้ารับ', 'โคมไฟและหลอด LED', 'ตู้คอนซูมเมอร์ยูนิต / เบรกเกอร์ / หลักดิน', 'เทปพันสายไฟ'],
+        machinery: ['สว่านเจาะกระแทก', 'เครื่องกรีดผนัง', 'คีมตัด/ปอกสายไฟ / ไขควง', 'มัลติมิเตอร์ / เครื่องวัดค่าความต้านทานดิน', 'บันได / นั่งร้าน']
       },
       {
-        title: 'งานประปา / สุขาภิบาล / รางระบายน้ำ',
-        keywords: ['ประปา', 'สุขภัณฑ์', 'ท่อระบายน้ำ', 'บ่อพัก', 'รางระบายน้ำ', 'ถังบำบัด', 'เดินท่อ', 'ห้องน้ำ'],
-        materials: ['ท่อ PVC / ท่อคอนกรีตเสริมเหล็ก (คสล.)', 'ข้อต่อ ข้องอ สามทาง วาล์วน้ำ', 'น้ำยาประสานท่อ PVC / เทปพันเกลียว', 'ชุดสุขภัณฑ์ / ก๊อกน้ำ / ฝักบัว', 'ปูนซีเมนต์และทรายสำหรับยาแนวรอยต่อท่อ'],
-        machinery: ['กรรไกรตัดท่อ PVC / เลื่อยตัดท่อ', 'ประแจคอม้า / ประแจเลื่อน', 'รถแบ็คโฮ (กรณีวางท่อระบายน้ำ คสล.)', 'สว่านไฟฟ้า', 'ระดับน้ำ']
+        group: 'งานระบบอาคาร',
+        title: 'งานประปาอาคาร / สุขาภิบาล / ถังบำบัดน้ำเสีย',
+        keywords: ['ประปา', 'สุขภัณฑ์', 'ถังบำบัด', 'เดินท่อ', 'ห้องน้ำ', 'บ่อดักไขมัน', 'ก๊อกน้ำ', 'ชักโครก'],
+        materials: ['ท่อ PVC และข้อต่อ ข้องอ สามทาง วาล์วน้ำ', 'น้ำยาประสานท่อ PVC / เทปพันเกลียว', 'ชุดสุขภัณฑ์ / ชักโครก / อ่างล้างหน้า / ก๊อกน้ำ', 'ถังบำบัดน้ำเสียสำเร็จรูป / บ่อดักไขมัน', 'ปูนซีเมนต์และทรายยาแนว'],
+        machinery: ['กรรไกรตัดท่อ PVC / เลื่อยตัดท่อ', 'ประแจคอม้า / ประแจเลื่อน', 'สว่านไฟฟ้า', 'ระดับน้ำ']
+      },
+      {
+        group: 'งานอาคาร / โครงสร้าง',
+        title: 'งานรั้ว / กำแพงกันดิน คสล.',
+        keywords: ['รั้ว', 'กำแพง', 'กำแพงกันดิน', 'ลวดหนาม', 'ประตูรั้ว'],
+        materials: ['เสารั้ว คสล. / เหล็กเส้นและคอนกรีตผสมเสร็จ', 'อิฐบล็อก / ลวดหนาม / แผงรั้วเหล็ก', 'ท่อ PVC ระบายน้ำหลังกำแพง (Weep Hole)', 'หินกรองและแผ่นใยสังเคราะห์หลังกำแพง'],
+        machinery: ['รถแบ็คโฮขุดแนวฐานราก', 'เครื่องผสมคอนกรีต / รถโม่ปูน', 'เครื่องจี้คอนกรีต', 'ตู้เชื่อมไฟฟ้า (กรณีรั้วเหล็ก)', 'กล้องระดับ / เชือกเอ็น']
       }
     ];
 
+    let selectedBrowseKbIndex = -1;
+
     function getWorkSuggestions(workText) {
       const text = String(workText || '').trim().toLowerCase();
-      if (!text) return null;
       const matched = [];
       const matSet = new Set();
       const macSet = new Set();
 
-      WORK_KNOWLEDGE_BASE.forEach(item => {
-        const hit = item.keywords.some(kw => text.includes(kw.toLowerCase()));
-        if (hit) {
-          matched.push(item.title);
-          item.materials.forEach(m => matSet.add(m));
-          item.machinery.forEach(mc => macSet.add(mc));
-        }
-      });
+      if (selectedBrowseKbIndex >= 0 && WORK_KNOWLEDGE_BASE[selectedBrowseKbIndex]) {
+        const chosen = WORK_KNOWLEDGE_BASE[selectedBrowseKbIndex];
+        matched.push(chosen.title);
+        chosen.materials.forEach(m => matSet.add(m));
+        chosen.machinery.forEach(mc => macSet.add(mc));
+      }
 
-      if (!matched.length) return { matched: [], materials: [], machinery: [] };
+      if (text) {
+        WORK_KNOWLEDGE_BASE.forEach((item, idx) => {
+          if (idx === selectedBrowseKbIndex) return;
+          const hit = item.keywords.some(kw => text.includes(kw.toLowerCase()));
+          if (hit) {
+            matched.push(item.title);
+            item.materials.forEach(m => matSet.add(m));
+            item.machinery.forEach(mc => macSet.add(mc));
+          }
+        });
+      }
+
+      if (!text && selectedBrowseKbIndex < 0) return null;
       return {
         matched,
         materials: Array.from(matSet),
         machinery: Array.from(macSet)
       };
+    }
+
+    function parseLineList(text) {
+      return String(text || '').split('\n').map(l => l.trim()).filter(Boolean);
+    }
+
+    function toggleLineItem(currentText, itemText) {
+      const lines = parseLineList(currentText);
+      const idx = lines.indexOf(itemText);
+      if (idx >= 0) {
+        lines.splice(idx, 1);
+        return { text: lines.join('\n'), added: false };
+      } else {
+        lines.push(itemText);
+        return { text: lines.join('\n'), added: true };
+      }
     }
 
     function getPhotoSlotCount(layout) {
@@ -1842,16 +2015,42 @@
 
     // ==================== 1. DAILY REPORT (7-DAY WEEKLY SCHEDULE + SMART ADVISOR) ====================
     function renderDailySuggestionHtml(workText) {
+      const rec = getActiveDailyRecord();
+      const curMats = parseLineList(rec.materials);
+      const curMacs = parseLineList(rec.machinery);
       const sug = getWorkSuggestions(workText);
-      if (!sug) {
-        const quickSamples = ['ขุดหลุม', 'ผูกเหล็ก', 'เทคอนกรีต', 'ก่ออิฐ', 'ฉาบปูน', 'โครงหลังคา', 'ทาสี'];
+
+      // Build grouped 35-category dropdown so user can browse ANY construction trade in 1 click
+      const groups = {};
+      WORK_KNOWLEDGE_BASE.forEach((item, idx) => {
+        const g = item.group || 'งานก่อสร้างทั่วไป';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push({ idx, title: item.title });
+      });
+      const browseOptionsHtml = Object.keys(groups).map(g => `
+        <optgroup label="${esc(g)}">
+          ${groups[g].map(o => `<option value="${o.idx}" ${selectedBrowseKbIndex === o.idx ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}
+        </optgroup>
+      `).join('');
+
+      const browseBarHtml = `
+        <div class="flex items-center gap-1.5">
+          <select id="selBrowseWorkKb" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-emerald-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+            <option value="-1">-- เลือกดูหมวดงานก่อสร้างทั้งหมด (${WORK_KNOWLEDGE_BASE.length} หมวด: ดิน / ชล / เจาะบ่อ / ถนน / อาคาร) --</option>
+            ${browseOptionsHtml}
+          </select>
+        </div>
+      `;
+
+      if (!sug || sug.matched.length === 0) {
+        const quickSamples = ['ขุดดิน', 'ขุดลอกคลอง', 'ฝายน้ำล้น', 'เจาะบ่อบาดาล', 'ถนน คสล.', 'ผูกเหล็ก', 'เทคอนกรีต', 'โครงหลังคา'];
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-600 space-y-1.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-600 space-y-2">
             <div class="font-semibold text-slate-700 flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-600"></i>
-              <span>ตัวช่วยแนะนำวัสดุและเครื่องจักรอัตโนมัติ</span>
+              <span>ตัวช่วยแนะนำวัสดุและเครื่องจักรครบวงการก่อสร้าง (${WORK_KNOWLEDGE_BASE.length} หมวด)</span>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">พิมพ์ชื่องานด้านบน ระบบจะแสดงวัสดุและเครื่องจักรให้อ่านและคลิกเพิ่มได้ทันที</p>
+            ${browseBarHtml}
             <div class="flex flex-wrap gap-1 pt-0.5">
               ${quickSamples.map(s => `<button type="button" data-quick-work="${s}" class="px-2 py-0.5 text-[11px] rounded-md bg-white border border-slate-300 hover:border-blue-400 hover:text-blue-700 transition">+ ${s}</button>`).join('')}
             </div>
@@ -1859,42 +2058,51 @@
         `;
       }
 
-      if (sug.matched.length === 0) {
-        return `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-500">
-            ลองพิมพ์คำงานหลัก เช่น <b>ขุดหลุม, ผูกเหล็ก, ไม้แบบ, เทคอนกรีต, ก่ออิฐ, ฉาบปูน, โครงหลังคา, มุงหลังคา, ปูกระเบื้อง, ทาสี, ไฟฟ้า, ประปา</b>
-          </div>
-        `;
-      }
-
       return `
         <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 space-y-2.5">
-          <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-            <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-            <span>แนะนำสำหรับ: ${esc(sug.matched.join(', '))}</span>
-          </div>
-
-          <div class="space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-700">วัสดุที่มักใช้ (คลิกเพื่อใส่ลงช่องวัสดุ):</span>
-              <button type="button" data-add-all-mat="1" class="text-[11px] font-semibold text-blue-700 hover:underline">+ ใส่ทั้งหมด</button>
-            </div>
-            <div class="flex flex-wrap gap-1">
-              ${sug.materials.map(m => `
-                <button type="button" data-add-mat="${esc(m)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-white border border-emerald-300 text-slate-800 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition">+ ${esc(m)}</button>
-              `).join('')}
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5 min-w-0">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span class="truncate">แนะนำสำหรับ: ${esc(sug.matched.join(', '))}</span>
             </div>
           </div>
+          ${browseBarHtml}
 
-          <div class="space-y-1 pt-1 border-t border-emerald-200/70">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-700">เครื่องจักร/อุปกรณ์ที่มักใช้ (คลิกเพื่อใส่ลงช่องเครื่องจักร):</span>
-              <button type="button" data-add-all-mac="1" class="text-[11px] font-semibold text-blue-700 hover:underline">+ ใส่ทั้งหมด</button>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-700">วัสดุที่มักใช้ (คลิกติ๊กเลือก / ยกเลิก):</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-add-all-mat="1" class="text-[11px] font-semibold text-blue-700 hover:underline">✓ เลือกทั้งหมด</button>
+                <button type="button" data-clear-all-mat="1" class="text-[11px] font-semibold text-rose-600 hover:underline">✕ ลบทั้งหมด</button>
+              </div>
             </div>
             <div class="flex flex-wrap gap-1">
-              ${sug.machinery.map(mc => `
-                <button type="button" data-add-mac="${esc(mc)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-white border border-blue-300 text-slate-800 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition">+ ${esc(mc)}</button>
-              `).join('')}
+              ${sug.materials.map(m => {
+                const checked = curMats.includes(m);
+                const cls = checked
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                  : 'bg-white border-emerald-300 text-slate-800 hover:bg-emerald-100';
+                return `<button type="button" data-add-mat="${esc(m)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md border transition ${cls}">${checked ? '☑' : '☐'} ${esc(m)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1.5 border-t border-emerald-200/70">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-700">เครื่องจักร/อุปกรณ์ที่มักใช้ (คลิกติ๊กเลือก / ยกเลิก):</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-add-all-mac="1" class="text-[11px] font-semibold text-blue-700 hover:underline">✓ เลือกทั้งหมด</button>
+                <button type="button" data-clear-all-mac="1" class="text-[11px] font-semibold text-rose-600 hover:underline">✕ ลบทั้งหมด</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${sug.machinery.map(mc => {
+                const checked = curMacs.includes(mc);
+                const cls = checked
+                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                  : 'bg-white border-blue-300 text-slate-800 hover:bg-blue-100';
+                return `<button type="button" data-add-mac="${esc(mc)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md border transition ${cls}">${checked ? '☑' : '☐'} ${esc(mc)}</button>`;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -1992,8 +2200,20 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${textareaField('วัสดุที่ใช้', 'dailyRec.materials', rec.materials, 4, 'ปูนซีเมนต์\nทรายหยาบ\nเหล็กเส้น')}
-          ${textareaField('เครื่องจักรที่ใช้', 'dailyRec.machinery', rec.machinery, 4, 'รถแบ็คโฮ\nเครื่องผสมคอนกรีต')}
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-600">วัสดุที่ใช้</label>
+              <button type="button" id="btnClearMatBox" class="text-[11px] font-semibold text-rose-600 hover:text-rose-800 hover:underline">ลบทั้งหมด</button>
+            </div>
+            <textarea rows="4" data-bind="dailyRec.materials" placeholder="ปูนซีเมนต์&#10;ทรายหยาบ&#10;เหล็กเส้น" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">${esc(rec.materials || '')}</textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-600">เครื่องจักรที่ใช้</label>
+              <button type="button" id="btnClearMacBox" class="text-[11px] font-semibold text-rose-600 hover:text-rose-800 hover:underline">ลบทั้งหมด</button>
+            </div>
+            <textarea rows="4" data-bind="dailyRec.machinery" placeholder="รถแบ็คโฮ&#10;เครื่องผสมคอนกรีต" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">${esc(rec.machinery || '')}</textarea>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
           ${inputField('ช่างคุมงาน (คน)', 'dailyRec.foremanCount', rec.foremanCount)}
@@ -2974,12 +3194,47 @@
       const rec = getActiveDailyRecord();
       box.innerHTML = renderDailySuggestionHtml(rec.workDone);
       bindDailySuggestionButtons();
+
+      const btnClearMatBox = document.getElementById('btnClearMatBox');
+      if (btnClearMatBox) {
+        btnClearMatBox.addEventListener('click', () => {
+          const rec = getActiveDailyRecord();
+          rec.materials = '';
+          const ta = document.querySelector('[data-bind="dailyRec.materials"]');
+          if (ta) ta.value = '';
+          saveState();
+          updateDailySuggestionsUI();
+          updatePreviewOnly();
+          showToast('ลบวัสดุทั้งหมดแล้ว', 'info');
+        });
+      }
+      const btnClearMacBox = document.getElementById('btnClearMacBox');
+      if (btnClearMacBox) {
+        btnClearMacBox.addEventListener('click', () => {
+          const rec = getActiveDailyRecord();
+          rec.machinery = '';
+          const ta = document.querySelector('[data-bind="dailyRec.machinery"]');
+          if (ta) ta.value = '';
+          saveState();
+          updateDailySuggestionsUI();
+          updatePreviewOnly();
+          showToast('ลบเครื่องจักรทั้งหมดแล้ว', 'info');
+        });
+      }
       if (window.lucide) lucide.createIcons();
     }
 
     function bindDailySuggestionButtons() {
       const box = document.getElementById('dailySuggestionBox');
       if (!box) return;
+
+      const selBrowse = document.getElementById('selBrowseWorkKb');
+      if (selBrowse) {
+        selBrowse.addEventListener('change', () => {
+          selectedBrowseKbIndex = parseInt(selBrowse.value, 10);
+          updateDailySuggestionsUI();
+        });
+      }
 
       box.querySelectorAll('[data-quick-work]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2996,24 +3251,26 @@
       box.querySelectorAll('[data-add-mat]').forEach(btn => {
         btn.addEventListener('click', () => {
           const rec = getActiveDailyRecord();
-          rec.materials = appendUniqueLine(rec.materials, btn.dataset.addMat);
+          const res = toggleLineItem(rec.materials, btn.dataset.addMat);
+          rec.materials = res.text;
           const ta = document.querySelector('[data-bind="dailyRec.materials"]');
           if (ta) ta.value = rec.materials;
           saveState();
+          updateDailySuggestionsUI();
           updatePreviewOnly();
-          showToast(`เพิ่มวัสดุ "${btn.dataset.addMat}" แล้ว`, 'success');
         });
       });
 
       box.querySelectorAll('[data-add-mac]').forEach(btn => {
         btn.addEventListener('click', () => {
           const rec = getActiveDailyRecord();
-          rec.machinery = appendUniqueLine(rec.machinery, btn.dataset.addMac);
+          const res = toggleLineItem(rec.machinery, btn.dataset.addMac);
+          rec.machinery = res.text;
           const ta = document.querySelector('[data-bind="dailyRec.machinery"]');
           if (ta) ta.value = rec.machinery;
           saveState();
+          updateDailySuggestionsUI();
           updatePreviewOnly();
-          showToast(`เพิ่มเครื่องจักร "${btn.dataset.addMac}" แล้ว`, 'success');
         });
       });
 
@@ -3027,8 +3284,23 @@
           const ta = document.querySelector('[data-bind="dailyRec.materials"]');
           if (ta) ta.value = rec.materials;
           saveState();
+          updateDailySuggestionsUI();
           updatePreviewOnly();
-          showToast('เพิ่มวัสดุที่แนะนำทั้งหมดแล้ว', 'success');
+          showToast('เลือกวัสดุที่แนะนำทั้งหมดแล้ว', 'success');
+        });
+      }
+
+      const btnClearMatSug = box.querySelector('[data-clear-all-mat]');
+      if (btnClearMatSug) {
+        btnClearMatSug.addEventListener('click', () => {
+          const rec = getActiveDailyRecord();
+          rec.materials = '';
+          const ta = document.querySelector('[data-bind="dailyRec.materials"]');
+          if (ta) ta.value = '';
+          saveState();
+          updateDailySuggestionsUI();
+          updatePreviewOnly();
+          showToast('ลบรายการวัสดุทั้งหมดแล้ว', 'info');
         });
       }
 
@@ -3042,12 +3314,26 @@
           const ta = document.querySelector('[data-bind="dailyRec.machinery"]');
           if (ta) ta.value = rec.machinery;
           saveState();
+          updateDailySuggestionsUI();
           updatePreviewOnly();
-          showToast('เพิ่มเครื่องจักรที่แนะนำทั้งหมดแล้ว', 'success');
+          showToast('เลือกเครื่องจักรที่แนะนำทั้งหมดแล้ว', 'success');
+        });
+      }
+
+      const btnClearMacSug = box.querySelector('[data-clear-all-mac]');
+      if (btnClearMacSug) {
+        btnClearMacSug.addEventListener('click', () => {
+          const rec = getActiveDailyRecord();
+          rec.machinery = '';
+          const ta = document.querySelector('[data-bind="dailyRec.machinery"]');
+          if (ta) ta.value = '';
+          saveState();
+          updateDailySuggestionsUI();
+          updatePreviewOnly();
+          showToast('ลบรายการเครื่องจักรทั้งหมดแล้ว', 'info');
         });
       }
     }
-
 
     // ==================== 9. CM WORK PLAN (BAR CHART & S-CURVE) ====================
     function getCmPresetItems(type, numWeeks) {
