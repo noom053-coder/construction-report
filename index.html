@@ -51,12 +51,12 @@
       padding: 16px 10px 32px 10px;
     }
     .dotted-line {
-      border-bottom: 1px dotted #1e293b;
+      border-bottom: 1.5px dotted #000000 !important;
       display: inline-block;
       min-height: 1.2em;
     }
     .dotted-row {
-      border-bottom: 1px dotted #1e293b;
+      border-bottom: 1.5px dotted #000000 !important;
       min-height: 24px;
       padding: 0 4px;
       line-height: 1.26;
@@ -117,10 +117,7 @@
     body.theme-warm .bg-slate-200 {
       background-color: #e6dece !important;
     }
-    body.theme-warm .a4-sheet,
-    body.theme-warm .a4-sheet * {
-      border-color: inherit;
-    }
+    /* A4 sheet borders stay crisp black in all themes */
 
     body.theme-softgray {
       background-color: #e4e9ef !important;
@@ -227,18 +224,27 @@
     .memo-table {
       width: 100%;
       border-collapse: collapse;
+      border: 1.25px solid #000000 !important;
     }
     .memo-table th, .memo-table td {
-      border: 1px solid #000;
+      border: 1px solid #000000 !important;
       padding: 4px 8px;
       vertical-align: top;
     }
+    .memo-table th {
+      border-bottom: 1.25px solid #000000 !important;
+    }
     .memo-table td.dotted-cell {
-      border-top: 1px dotted #000;
-      border-bottom: 1px dotted #000;
+      border-top: 1.5px dotted #000000 !important;
+      border-bottom: 1.5px dotted #000000 !important;
+      border-left: 1px solid #000000 !important;
+      border-right: 1px solid #000000 !important;
+    }
+    .memo-table tbody tr:first-child td.dotted-cell {
+      border-top: 1px solid #000000 !important;
     }
     .memo-table tr:last-child td.dotted-cell {
-      border-bottom: 1px solid #000;
+      border-bottom: 1.25px solid #000000 !important;
     }
     .photo-box {
       border: 1px solid #cbd5e1;
@@ -337,7 +343,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.9 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v3.4 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -539,6 +545,48 @@
       <div class="flex justify-end gap-2">
         <button id="btnCancelDeleteProject" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">ยกเลิก</button>
         <button id="btnConfirmDeleteProject" type="button" class="px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Backup Project Picker Modal -->
+  <div id="exportBackupModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">เลือกโครงการที่ต้องการสำรองข้อมูล</h3>
+            <p class="text-xs text-slate-500">เลือกส่งออกทีละโครงการ หรือหลายโครงการพร้อมกัน (.json)</p>
+          </div>
+        </div>
+        <button id="btnCloseExportModal" type="button" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span id="exportSelectedCount" class="font-semibold text-blue-700">เลือกไว้ 1 โครงการ</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btnExportPickCurrent" type="button" class="px-2 py-1 rounded-md border border-blue-200 bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100">เฉพาะโครงการนี้</button>
+          <button id="btnExportPickAll" type="button" class="px-2 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-700 font-semibold hover:bg-slate-100">เลือกทั้งหมด</button>
+        </div>
+      </div>
+
+      <div id="exportProjectList" class="max-h-64 overflow-y-auto space-y-1.5 pr-1"></div>
+
+      <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600">
+        <span class="font-semibold text-slate-700">ชื่อไฟล์ที่จะบันทึก:</span>
+        <div id="exportFileNamePreview" class="font-mono text-blue-700 break-all mt-0.5"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="btnCancelExportModal" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">ยกเลิก</button>
+        <button id="btnConfirmExportModal" type="button" class="px-4 py-1.5 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดไฟล์สำรอง
+        </button>
       </div>
     </div>
   </div>
@@ -1008,7 +1056,7 @@
 
     function createEmptyDailyRecord() {
       return {
-        weather: '',
+        weather: '', checkInTime: '',
         workDone: '',
         materials: '',
         machinery: '',
@@ -1057,7 +1105,13 @@
           committee3Name: 'นายจุ่มปี้ ก่าซ้อน',
           committee3Position: 'ประชาคมหมู่บ้าน',
           secretaryName: 'นายนริศ กวาวสิบสาม',
-          secretaryPosition: 'เจ้าพนักงานธุรการชำนาญงาน'
+          secretaryPosition: 'เจ้าพนักงานธุรการชำนาญงาน',
+          committeeMembers: [
+            { prefix: 'นาย', name: 'สมพร ตรงต่องาน', position: 'ผู้อำนวยการกองช่าง', roleLabel: 'กรรมการ' },
+            { prefix: 'นาย', name: 'สมศักดิ์ ตีดรักเมือง', position: 'ประชาคมหมู่บ้าน', roleLabel: 'กรรมการ' },
+            { prefix: 'นาย', name: 'จุ่มปี้ ก่าซ้อน', position: 'ประชาคมหมู่บ้าน', roleLabel: 'กรรมการ' },
+            { prefix: 'นาย', name: 'นริศ กวาวสิบสาม', position: 'เจ้าพนักงานธุรการชำนาญงาน', roleLabel: 'กรรมการ/เลขานุการ' }
+          ]
         },
         daily: {
           selectedWeekNo: 1,
@@ -1225,6 +1279,96 @@
       };
     }
 
+    function splitThaiPrefix(fullName) {
+      const s = String(fullName || '').trim();
+      const prefixes = ['นางสาว', 'น.ส.', 'นาย', 'นาง', 'ด.ช.', 'ด.ญ.'];
+      for (const pf of prefixes) {
+        if (s.startsWith(pf)) return { prefix: pf, name: s.slice(pf.length).trim() };
+      }
+      return { prefix: '', name: s };
+    }
+
+    function normalizeProjectObj(defProj, savedProj) {
+      const merged = { ...defProj, ...(savedProj || {}) };
+      if (Array.isArray(savedProj?.committeeMembers)) {
+        merged.committeeMembers = savedProj.committeeMembers.map(m => ({
+          prefix: m.prefix ?? '',
+          name: m.name ?? '',
+          position: m.position ?? '',
+          roleLabel: m.roleLabel || 'กรรมการ'
+        }));
+      } else if (savedProj && (savedProj.committee1Name || savedProj.committee2Name || savedProj.committee3Name || savedProj.secretaryName)) {
+        const legacy = [];
+        if (savedProj.committee1Name) {
+          const sp = splitThaiPrefix(savedProj.committee1Name);
+          legacy.push({ prefix: sp.prefix, name: sp.name, position: savedProj.committee1Position || '', roleLabel: 'กรรมการ' });
+        }
+        if (savedProj.committee2Name) {
+          const sp = splitThaiPrefix(savedProj.committee2Name);
+          legacy.push({ prefix: sp.prefix, name: sp.name, position: savedProj.committee2Position || '', roleLabel: 'กรรมการ' });
+        }
+        if (savedProj.committee3Name) {
+          const sp = splitThaiPrefix(savedProj.committee3Name);
+          legacy.push({ prefix: sp.prefix, name: sp.name, position: savedProj.committee3Position || '', roleLabel: 'กรรมการ' });
+        }
+        if (savedProj.secretaryName) {
+          const sp = splitThaiPrefix(savedProj.secretaryName);
+          legacy.push({ prefix: sp.prefix, name: sp.name, position: savedProj.secretaryPosition || '', roleLabel: 'กรรมการ/เลขานุการ' });
+        }
+        merged.committeeMembers = legacy.length ? legacy : defProj.committeeMembers.map(x => ({ ...x }));
+      } else {
+        merged.committeeMembers = defProj.committeeMembers.map(x => ({ ...x }));
+      }
+      if (merged.budget) {
+        const cleanedB = String(merged.budget).replace(/[^0-9.]/g, '');
+        if (cleanedB) {
+          const dotB = cleanedB.indexOf('.');
+          const intB = (dotB >= 0 ? cleanedB.slice(0, dotB) : cleanedB).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          merged.budget = dotB >= 0 ? `${intB}.${cleanedB.slice(dotB + 1).replace(/\./g, '')}` : intB;
+        }
+      }
+      return merged;
+    }
+
+    function renderCommitteeMemberSig(m, opts = {}) {
+      const pf = String(m.prefix || '').trim();
+      const nm = String(m.name || '').trim();
+      const civilian = ['นาย', 'นาง', 'นางสาว', 'น.ส.', 'ด.ช.', 'ด.ญ.'];
+      let sigPrefix = '(ลงชื่อ)';
+      let displayName = nm;
+      if (pf) {
+        if (civilian.includes(pf)) {
+          displayName = pf + nm;
+        } else {
+          sigPrefix = `(ลงชื่อ) ${esc(pf)}`;
+          displayName = nm;
+        }
+      }
+      return renderOfficialSig({
+        prefix: sigPrefix,
+        role: m.roleLabel || 'กรรมการ',
+        name: displayName,
+        position: opts.showPosition ? (m.position || '') : '',
+        lineWidth: opts.lineWidth || '122px',
+        roleWidth: opts.roleWidth || '108px'
+      });
+    }
+
+    function renderCommitteeSignaturesGrid(members, opts = {}) {
+      const list = Array.isArray(members) ? members : [];
+      if (!list.length) return '';
+      const gap = opts.gap || '10px 14px';
+      const isOdd = list.length % 2 === 1;
+      return `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: ${gap}; justify-items: center;">
+          ${list.map((m, idx) => {
+            const centerLast = (isOdd && idx === list.length - 1) ? 'grid-column: 1 / -1; justify-self: center;' : '';
+            return `<div style="${centerLast}">${renderCommitteeMemberSig(m, opts)}</div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
     function normalizeProjectState(parsed) {
       const def = getDefaultState();
       if (!parsed || typeof parsed !== 'object') return def;
@@ -1234,7 +1378,7 @@
         ...parsed,
         calendarViewYear: def.calendarViewYear,
         calendarViewMonth: def.calendarViewMonth,
-        project: { ...def.project, ...(parsed.project || {}) },
+        project: normalizeProjectObj(def.project, parsed.project),
         daily: {
           selectedWeekNo: dailySaved.selectedWeekNo || 1,
           selectedDateIso: dailySaved.selectedDateIso || def.daily.selectedDateIso,
@@ -1776,12 +1920,7 @@
             ${renderOfficialSig({ prefix: `(ลงชื่อ) ${esc(p.chairPrefix)}`, role: 'ประธานกรรมการฯ', name: p.chairName, lineWidth: '140px' })}
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; justify-items: center;">
-            ${renderOfficialSig({ role: 'กรรมการ', name: p.committee1Name, lineWidth: '120px', roleWidth: '84px' })}
-            ${renderOfficialSig({ role: 'กรรมการ', name: p.committee2Name, lineWidth: '120px', roleWidth: '84px' })}
-            ${renderOfficialSig({ role: 'กรรมการ', name: p.committee3Name, lineWidth: '120px', roleWidth: '84px' })}
-            ${renderOfficialSig({ role: 'กรรมการ/เลขา', name: p.secretaryName, lineWidth: '120px', roleWidth: '84px' })}
-          </div>
+          ${renderCommitteeSignaturesGrid(p.committeeMembers, { showPosition: false, lineWidth: '120px', roleWidth: '92px', gap: '7px 14px' })}
         </div>
       `;
     }
@@ -1837,136 +1976,158 @@
 
     function renderHomeView() {
       const p = state.project;
-      const sched = buildContractWeeks(p.startDate, p.endDate);
-      const quickCards = [
-        { id: 'daily', title: 'รายงานประจำวัน', sub: `ครบ ${sched.weeks.length} สัปดาห์ (จ.–อา.) + แนะนำวัสดุ`, color: 'from-blue-500 to-blue-600', icon: 'clipboard-list' },
-        { id: 'weekly', title: 'รายงานประจำสัปดาห์', sub: 'บันทึกข้อความ + ตารางงาน + เปอร์เซ็นต์', color: 'from-indigo-500 to-indigo-600', icon: 'file-text' },
-        { id: 'monthly', title: 'รายงานประจำเดือน', sub: 'สรุปความก้าวหน้างานรายเดือน', color: 'from-violet-500 to-violet-600', icon: 'calendar-range' },
-        { id: 'startNotice', title: 'รายงานวันกำหนดลงมือทำงาน', sub: 'แจ้งการเข้าเริ่มงานของผู้รับจ้าง', color: 'from-emerald-500 to-emerald-600', icon: 'play-circle' },
-        { id: 'dueNotice', title: 'รายงานวันถึงกำหนดส่งมอบงาน', sub: 'แจ้งวันครบกำหนดสัญญาจ้าง', color: 'from-teal-500 to-teal-600', icon: 'flag' },
-        { id: 'accelerate', title: 'บันทึกเร่งรัดการก่อสร้าง', sub: 'หนังสือเร่งรัดงานล่าช้ากว่าแผน', color: 'from-amber-500 to-orange-600', icon: 'alert-circle' },
-        { id: 'inspection', title: 'ใบตรวจรับงานจ้าง', sub: 'บันทึกการตรวจรับพัสดุโดยคณะกรรมการ', color: 'from-rose-500 to-pink-600', icon: 'badge-check' },
-        { id: 'photos', title: 'ภาพถ่ายผลการปฏิบัติงาน', sub: 'ก่อน / ระหว่าง / หลัง / ตรวจรับ (เพิ่มหน้าได้)', color: 'from-sky-500 to-cyan-600', icon: 'camera' },
-        { id: 'paySummary', title: 'สรุปคุมงาน (เบิกค่าตอบแทน)', sub: 'ตารางติ๊กวันปฏิบัติงานรายเดือน + คำนวณเงิน', color: 'from-lime-600 to-green-600', icon: 'calendar-check-2' },
-        { id: 'cmPlan', title: 'แผนงานก่อสร้าง (CM)', sub: 'Bar Chart + กราฟ S-Curve + ค่า SPI', color: 'from-amber-500 to-yellow-600', icon: 'bar-chart-3' }
-      ];
+      const members = Array.isArray(p.committeeMembers) ? p.committeeMembers : [];
+      const payStats = getPaySummaryStats();
 
       return `
-        <div class="w-full max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
-          <!-- Top Grid: Quick Launch + Current Thai Calendar -->
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
-            <section class="xl:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
-              <div class="flex items-center justify-between mb-3.5">
-                <div>
-                  <h3 class="text-base font-bold text-slate-900">เลือกแบบฟอร์มที่ต้องการพิมพ์ (A4)</h3>
-                  <p class="text-xs text-slate-500">ทุกแบบฟอร์มดึงข้อมูลจากส่วน "ข้อมูลเบื้องต้น" โดยอัตโนมัติ</p>
+        <div class="w-full max-w-7xl mx-auto p-4 sm:p-6">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+            <!-- Main Column: Project Summary KPIs + Basic Project Data Form -->
+            <div class="xl:col-span-8 space-y-4">
+              <!-- Compact Project KPI Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 shadow-xs">
+                  <div class="text-[11px] font-medium text-slate-500">งบประมาณโครงการ</div>
+                  <div id="kpiBudgetVal" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">${esc(p.budget)} บาท</div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 shadow-xs">
+                  <div class="text-[11px] font-medium text-slate-500">ระยะเวลาสัญญา</div>
+                  <div class="text-sm font-extrabold text-blue-700 mt-0.5">${esc(p.durationDays)} วัน</div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 shadow-xs">
+                  <div class="text-[11px] font-medium text-slate-500">คุมงานที่ติ๊กแล้ว (√)</div>
+                  <div class="text-sm font-extrabold text-emerald-700 mt-0.5">${payStats.totalDays} วัน</div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 shadow-xs">
+                  <div class="text-[11px] font-medium text-slate-500">คณะกรรมการตรวจรับฯ</div>
+                  <div class="text-sm font-extrabold text-indigo-700 mt-0.5">${members.length + 1} ท่าน</div>
                 </div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${quickCards.map(c => `
-                  <button type="button" data-open-view="${c.id}" class="group text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md bg-slate-50/70 hover:bg-white transition flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${c.color} text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">
-                      <i data-lucide="${c.icon}" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-slate-800 group-hover:text-blue-700 leading-snug">${c.title}</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${c.sub}</div>
-                    </div>
-                  </button>
-                `).join('')}
-              </div>
-            </section>
 
-            <!-- Live Current Thai Calendar Card -->
-            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-2 mb-3">
-                  <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
-                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">ปฏิทินปัจจุบัน</h3>
-                    <p class="text-[11px] text-slate-500">คลิกวันที่เพื่อเปิดรายงานประจำวัน</p>
+              <!-- Basic Project Data Form -->
+              <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                      <i data-lucide="database" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <h3 class="text-base font-bold text-slate-900">ข้อมูลเบื้องต้นของโครงการ</h3>
+                      <p class="text-xs text-slate-500">กรอกข้อมูลที่นี่ครั้งเดียว ระบบจะเชื่อมโยงไปยังเอกสารทุกเมนูด้านซ้ายอัตโนมัติ</p>
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer transition">
+                    <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                    <span>${state.customGaruda ? 'เปลี่ยนรูปตราครุฑ' : 'อัปโหลดตราครุฑ (ถ้ามี)'}</span>
+                    <input id="inputGaruda" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">1. ข้อมูลหน่วยงานและสัญญาจ้าง</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    ${inputField('ส่วนราชการ / หน่วยงาน', 'project.orgName', p.orgName)}
+                    <div class="grid grid-cols-2 gap-2">
+                      ${inputField('เลขที่หนังสือ (ส่วนหน้า)', 'project.docNoPrefix', p.docNoPrefix)}
+                      ${inputField('ปี พ.ศ.', 'project.buddhistYear', p.buddhistYear)}
+                    </div>
+                    ${inputField('ชื่อโครงการ', 'project.projectName', p.projectName)}
+                    ${inputField('งบประมาณ (บาท)', 'project.budget', p.budget)}
+                    ${inputField('สถานที่ก่อสร้าง', 'project.location', p.location, 'sm:col-span-2')}
+                    ${inputField('ผู้รับจ้าง', 'project.contractor', p.contractor, 'sm:col-span-2')}
+                    ${inputField('คำสั่งแต่งตั้งผู้ควบคุมงานเลขที่', 'project.orderNo', p.orderNo)}
+                    ${thaiDatePickerField('คำสั่งลงวันที่', 'project.orderDate', p.orderDate)}
+                    ${inputField('สัญญาจ้างเลขที่', 'project.contractNo', p.contractNo)}
+                    ${thaiDatePickerField('สัญญาลงวันที่', 'project.contractDate', p.contractDate)}
+                    ${thaiDatePickerField('วันเริ่มต้นสัญญาจ้าง', 'project.startDate', p.startDate)}
+                    ${thaiDatePickerField('วันสิ้นสุดสัญญาจ้าง', 'project.endDate', p.endDate)}
+                    ${inputField('ระยะเวลา (วัน) ⚡', 'project.durationDays', p.durationDays, '', 'number')}
+                    ${inputField('ค่าปรับ (บาท/วัน)', 'project.penaltyPerDay', p.penaltyPerDay)}
                   </div>
                 </div>
-                <div id="homeCalendarMount">
-                  ${renderCalendarWidgetHtml('home')}
+
+                <div class="pt-4 border-t border-slate-100">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">2. ผู้ควบคุมงาน</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    ${inputField('ผู้ควบคุมงานหลัก (ชื่อ-สกุล)', 'project.supervisorMainName', p.supervisorMainName)}
+                    ${inputField('ตำแหน่ง (ผู้ควบคุมงานหลัก)', 'project.supervisorMainRole', p.supervisorMainRole)}
+                    ${inputField('ผู้ควบคุมงานร่วม / วิศวกรควบคุม (รายงานประจำวัน)', 'project.supervisorCoName', p.supervisorCoName)}
+                    ${inputField('ตำแหน่ง / เลขใบประกอบวิชาชีพ', 'project.supervisorCoRole', p.supervisorCoRole)}
+                  </div>
                 </div>
+
+                <div class="pt-4 border-t border-slate-100 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700">3. คณะกรรมการตรวจรับพัสดุ (${members.length + 1} ท่าน)</h4>
+                    <button type="button" id="btnAddCommitteeMember" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มกรรมการ
+                    </button>
+                  </div>
+
+                  <!-- Chairman Row -->
+                  <div class="rounded-xl border border-blue-200 bg-blue-50/40 p-3">
+                    <div class="text-[11px] font-bold text-blue-800 mb-2">ประธานกรรมการตรวจรับพัสดุ</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                      ${inputField('คำนำหน้า/ยศ', 'project.chairPrefix', p.chairPrefix, 'sm:col-span-3', 'text', 'เช่น สิบตำรวจตรี / นาย')}
+                      ${inputField('ชื่อ-สกุล', 'project.chairName', p.chairName, 'sm:col-span-5')}
+                      ${inputField('ตำแหน่ง', 'project.chairPosition', p.chairPosition, 'sm:col-span-4')}
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Committee Members -->
+                  <div class="space-y-2.5">
+                    ${members.map((m, idx) => `
+                      <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <span class="text-[11px] font-bold text-slate-700">กรรมการคนที่ ${idx + 1}</span>
+                          <div class="flex items-center gap-2">
+                            <select data-comm-idx="${idx}" data-comm-field="roleLabel" class="px-2 py-0.5 text-[11px] font-semibold rounded-md border border-slate-300 bg-white text-slate-700">
+                              <option value="กรรมการ" ${(m.roleLabel || 'กรรมการ') === 'กรรมการ' ? 'selected' : ''}>กรรมการ</option>
+                              <option value="กรรมการ/เลขานุการ" ${m.roleLabel === 'กรรมการ/เลขานุการ' ? 'selected' : ''}>กรรมการ/เลขานุการ</option>
+                              <option value="กรรมการและเลขานุการ" ${m.roleLabel === 'กรรมการและเลขานุการ' ? 'selected' : ''}>กรรมการและเลขานุการ</option>
+                            </select>
+                            <button type="button" data-comm-del="${idx}" class="inline-flex items-center gap-0.5 px-2 py-0.5 text-[11px] font-semibold rounded-md border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition" title="ลบกรรมการท่านนี้">
+                              <i data-lucide="minus" class="w-3 h-3"></i> ลบ
+                            </button>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                          <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">คำนำหน้า/ยศ</label>
+                            <input type="text" data-comm-idx="${idx}" data-comm-field="prefix" value="${esc(m.prefix)}" placeholder="นาย / นาง / ส.ต.ต." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />
+                          </div>
+                          <div class="sm:col-span-5">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อ-สกุล</label>
+                            <input type="text" data-comm-idx="${idx}" data-comm-field="name" value="${esc(m.name)}" placeholder="ชื่อ-นามสกุล" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />
+                          </div>
+                          <div class="sm:col-span-4">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ตำแหน่ง</label>
+                            <input type="text" data-comm-idx="${idx}" data-comm-field="position" value="${esc(m.position)}" placeholder="ตำแหน่ง" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />
+                          </div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Sticky Column: Live Current Thai Calendar -->
+            <section class="xl:col-span-4 xl:sticky xl:top-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">ปฏิทินปัจจุบัน</h3>
+                  <p class="text-[11px] text-slate-500">คลิกวันที่เพื่อเปิดรายงานประจำวันได้ทันที</p>
+                </div>
+              </div>
+              <div id="homeCalendarMount">
+                ${renderCalendarWidgetHtml('home')}
               </div>
             </section>
           </div>
-
-          <!-- Basic Project Data Form -->
-          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-              <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
-                  <i data-lucide="database" class="w-4 h-4"></i>
-                </span>
-                <div>
-                  <h3 class="text-base font-bold text-slate-900">ข้อมูลเบื้องต้นของโครงการ</h3>
-                  <p class="text-xs text-slate-500">แก้ไขข้อมูลที่นี่ครั้งเดียว ระบบจะอัปเดตให้ครบทั้ง 8 แบบฟอร์มและคำนวณสัปดาห์สัญญาให้อัตโนมัติ</p>
-                </div>
-              </div>
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer transition">
-                <i data-lucide="image" class="w-3.5 h-3.5"></i>
-                <span>${state.customGaruda ? 'เปลี่ยนรูปตราครุฑ' : 'อัปโหลดตราครุฑ (ถ้ามี)'}</span>
-                <input id="inputGaruda" type="file" accept="image/*" class="hidden" />
-              </label>
-            </div>
-
-            <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">1. ข้อมูลหน่วยงานและสัญญาจ้าง</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                ${inputField('ส่วนราชการ / หน่วยงาน', 'project.orgName', p.orgName)}
-                ${inputField('เลขที่หนังสือ (ส่วนหน้า)', 'project.docNoPrefix', p.docNoPrefix)}
-                ${inputField('ปี พ.ศ.', 'project.buddhistYear', p.buddhistYear)}
-                ${inputField('ชื่อโครงการ', 'project.projectName', p.projectName, 'sm:col-span-2')}
-                ${inputField('งบประมาณ (บาท)', 'project.budget', p.budget)}
-                ${inputField('สถานที่ก่อสร้าง', 'project.location', p.location, 'sm:col-span-2 lg:col-span-3')}
-                ${inputField('ผู้รับจ้าง', 'project.contractor', p.contractor, 'sm:col-span-2')}
-                ${inputField('คำสั่งแต่งตั้งผู้ควบคุมงานเลขที่', 'project.orderNo', p.orderNo)}
-                ${thaiDatePickerField('คำสั่งลงวันที่', 'project.orderDate', p.orderDate)}
-                ${inputField('สัญญาจ้างเลขที่', 'project.contractNo', p.contractNo)}
-                ${thaiDatePickerField('สัญญาลงวันที่', 'project.contractDate', p.contractDate)}
-                ${thaiDatePickerField('วันเริ่มต้นสัญญาจ้าง', 'project.startDate', p.startDate)}
-                ${thaiDatePickerField('วันสิ้นสุดสัญญาจ้าง', 'project.endDate', p.endDate)}
-                <div class="grid grid-cols-2 gap-2">
-                  ${inputField('ระยะเวลา (วัน) ⚡', 'project.durationDays', p.durationDays, '', 'number')}
-                  ${inputField('ค่าปรับ (บาท/วัน)', 'project.penaltyPerDay', p.penaltyPerDay)}
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">2. ผู้ควบคุมงาน</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                ${inputField('ผู้ควบคุมงานหลัก (ชื่อ-สกุล)', 'project.supervisorMainName', p.supervisorMainName)}
-                ${inputField('ตำแหน่ง (ผู้ควบคุมงานหลัก)', 'project.supervisorMainRole', p.supervisorMainRole)}
-                ${inputField('ผู้ควบคุมงานร่วม / วิศวกรควบคุม (รายงานประจำวัน)', 'project.supervisorCoName', p.supervisorCoName)}
-                ${inputField('ตำแหน่ง / เลขใบประกอบวิชาชีพ', 'project.supervisorCoRole', p.supervisorCoRole)}
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">3. คณะกรรมการตรวจรับพัสดุ</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-3">
-                ${inputField('คำนำหน้า/ยศ ประธานกรรมการฯ', 'project.chairPrefix', p.chairPrefix)}
-                ${inputField('ชื่อ-สกุล ประธานกรรมการฯ', 'project.chairName', p.chairName)}
-                ${inputField('ตำแหน่ง ประธานกรรมการฯ', 'project.chairPosition', p.chairPosition)}
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                ${inputField('กรรมการคนที่ 1 (ชื่อ-สกุล)', 'project.committee1Name', p.committee1Name)}
-                ${inputField('ตำแหน่ง กรรมการคนที่ 1', 'project.committee1Position', p.committee1Position)}
-                ${inputField('กรรมการคนที่ 2 (ชื่อ-สกุล)', 'project.committee2Name', p.committee2Name)}
-                ${inputField('ตำแหน่ง กรรมการคนที่ 2', 'project.committee2Position', p.committee2Position)}
-                ${inputField('กรรมการคนที่ 3 (ชื่อ-สกุล)', 'project.committee3Name', p.committee3Name)}
-                ${inputField('ตำแหน่ง กรรมการคนที่ 3', 'project.committee3Position', p.committee3Position)}
-                ${inputField('กรรมการ/เลขานุการ (ชื่อ-สกุล)', 'project.secretaryName', p.secretaryName)}
-                ${inputField('ตำแหน่ง กรรมการ/เลขานุการ', 'project.secretaryPosition', p.secretaryPosition)}
-              </div>
-            </div>
-          </section>
         </div>
       `;
     }
@@ -2221,7 +2382,16 @@
           <span class="text-[11px] text-sky-300">สัปดาห์ที่ ${activeWeek.weekNo}</span>
         </div>
 
-        ${inputField('ลักษณะดินฟ้าอากาศ', 'dailyRec.weather', rec.weather, '', 'text', 'เช่น แจ่มใส / มีเมฆมาก / ฝนตกช่วงบ่าย')}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${inputField('ลักษณะดินฟ้าอากาศ', 'dailyRec.weather', rec.weather, '', 'text', 'เช่น แดดออก / ฝนตกช่วงบ่าย')}
+          ${inputField('เวลาเข้างาน', 'dailyRec.checkInTime', rec.checkInTime || '', '', 'text', 'เช่น 08.30 น. / 10.00 น.')}
+        </div>
+        ${state.paySummary?.checkedDates?.[state.daily.selectedDateIso] ? `
+          <div class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 flex items-center justify-between gap-2">
+            <span>✓ วันนี้เชื่อมโยงติ๊ก (√) ไปยังตารางสรุปคุมงานแล้ว</span>
+            <button type="button" data-open-view="paySummary" class="font-bold underline hover:text-emerald-900">ดูตารางสรุป</button>
+          </div>
+        ` : ''}
 
         <div class="space-y-2">
           ${textareaField('งานที่ผู้รับจ้างปฏิบัติ (ขึ้นบรรทัดใหม่ได้)', 'dailyRec.workDone', rec.workDone, 4, 'พิมพ์ชื่องาน เช่น ขุดหลุมฐานราก, ผูกเหล็ก, เทคอนกรีต...')}
@@ -2314,10 +2484,18 @@
               </tr>
             </table>
 
-            <div style="margin-top: 6px;">
-              <div style="font-weight: 700; text-decoration: underline;">ลักษณะดินฟ้าอากาศ</div>
-              <div style="padding-left: 20px;">
-                ${renderDottedLines(rec.weather, 1, blankMode)}
+            <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 18px; margin-top: 6px;">
+              <div>
+                <div style="font-weight: 700; text-decoration: underline;">ลักษณะดินฟ้าอากาศ</div>
+                <div style="padding-left: 16px;">
+                  ${renderDottedLines(rec.weather, 1, blankMode)}
+                </div>
+              </div>
+              <div>
+                <div style="font-weight: 700; text-decoration: underline;">เวลาเข้างาน</div>
+                <div style="padding-left: 16px;">
+                  ${renderDottedLines(rec.checkInTime || '', 1, blankMode)}
+                </div>
               </div>
             </div>
 
@@ -2932,12 +3110,7 @@
               ${renderOfficialSig({ prefix: `(ลงชื่อ) ${esc(p.chairPrefix)}`, role: 'ประธานกรรมการตรวจรับพัสดุ', name: p.chairName, position: p.chairPosition, lineWidth: '148px' })}
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; justify-items: center;">
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee1Name, position: p.committee1Position, lineWidth: '122px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ/เลขานุการ', name: p.secretaryName, position: p.secretaryPosition, lineWidth: '122px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee3Name, position: p.committee3Position, lineWidth: '122px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee2Name, position: p.committee2Position, lineWidth: '122px', roleWidth: '108px' })}
-            </div>
+            ${renderCommitteeSignaturesGrid(p.committeeMembers, { showPosition: true, lineWidth: '122px', roleWidth: '108px', gap: '12px 14px' })}
           </div>
         </div>
       `;
@@ -3169,12 +3342,7 @@
             <div style="text-align: center; margin-bottom: 10px;">
               ${renderOfficialSig({ prefix: `(ลงชื่อ) ${esc(p.chairPrefix)}`, role: 'ประธานกรรมการตรวจรับพัสดุ', name: p.chairName, position: p.chairPosition, lineWidth: '150px' })}
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; justify-items: center;">
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee1Name, position: p.committee1Position, lineWidth: '124px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ/เลขานุการ', name: p.secretaryName, position: p.secretaryPosition, lineWidth: '124px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee3Name, position: p.committee3Position, lineWidth: '124px', roleWidth: '108px' })}
-              ${renderOfficialSig({ role: 'กรรมการ', name: p.committee2Name, position: p.committee2Position, lineWidth: '124px', roleWidth: '108px' })}
-            </div>
+            ${renderCommitteeSignaturesGrid(p.committeeMembers, { showPosition: true, lineWidth: '124px', roleWidth: '108px', gap: '10px 14px' })}
           </div>
         </div>
       `;
@@ -4469,7 +4637,7 @@
             let syncedCount = 0;
             Object.keys(recs).forEach(iso => {
               const r = recs[iso];
-              if (r && (String(r.workDone || '').trim() || String(r.materials || '').trim() || String(r.machinery || '').trim())) {
+              if (r && (String(r.workDone || '').trim() || String(r.checkInTime || '').trim() || String(r.materials || '').trim() || String(r.machinery || '').trim())) {
                 state.paySummary.checkedDates[iso] = true;
                 syncedCount++;
               }
@@ -4592,6 +4760,45 @@
       const homeCal = document.getElementById('homeCalendarMount');
       if (homeCal) bindCalendarEvents(homeCal, false);
 
+      // Dynamic Committee Members (+ / - / edit) on Home
+      if (state.activeView === 'home') {
+        const btnAddComm = document.getElementById('btnAddCommitteeMember');
+        if (btnAddComm) {
+          btnAddComm.addEventListener('click', () => {
+            if (!Array.isArray(state.project.committeeMembers)) state.project.committeeMembers = [];
+            state.project.committeeMembers.push({
+              prefix: 'นาย',
+              name: '',
+              position: '',
+              roleLabel: 'กรรมการ'
+            });
+            saveState();
+            renderContent();
+            showToast('เพิ่มรายชื่อกรรมการแล้ว', 'success');
+          });
+        }
+        container.querySelectorAll('[data-comm-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.commDel, 10);
+            if (!Array.isArray(state.project.committeeMembers)) return;
+            state.project.committeeMembers.splice(idx, 1);
+            saveState();
+            renderContent();
+            showToast('ลบรายชื่อกรรมการแล้ว', 'info');
+          });
+        });
+        container.querySelectorAll('[data-comm-field]').forEach(el => {
+          const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(evt, () => {
+            const idx = parseInt(el.dataset.commIdx, 10);
+            const field = el.dataset.commField;
+            if (!state.project.committeeMembers?.[idx]) return;
+            state.project.committeeMembers[idx][field] = el.value;
+            saveState();
+          });
+        });
+      }
+
       // Daily inline calendar
       const dailyCal = document.getElementById('dailyInlineCalendarMount');
       if (dailyCal) bindCalendarEvents(dailyCal, false);
@@ -4609,6 +4816,27 @@
       container.querySelectorAll('[data-bind]').forEach(el => {
         const evt = el.tagName === 'SELECT' ? 'change' : 'input';
         el.addEventListener(evt, () => {
+          const commaFields = ['project.budget', 'project.penaltyPerDay', 'inspection.payAmount'];
+          if (commaFields.includes(el.dataset.bind)) {
+            const raw = el.value;
+            const selEnd = el.selectionStart ?? raw.length;
+            const distFromEnd = raw.length - selEnd;
+            const cleaned = raw.replace(/[^0-9.]/g, '');
+            const dotIdx = cleaned.indexOf('.');
+            const intRaw = dotIdx >= 0 ? cleaned.slice(0, dotIdx) : cleaned;
+            const decRaw = dotIdx >= 0 ? cleaned.slice(dotIdx + 1).replace(/\./g, '') : null;
+            const intFmt = intRaw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            const formatted = decRaw !== null ? `${intFmt}.${decRaw}` : intFmt;
+            if (el.value !== formatted) {
+              el.value = formatted;
+              const newPos = Math.max(0, formatted.length - distFromEnd);
+              try { el.setSelectionRange(newPos, newPos); } catch (_) {}
+            }
+            if (el.dataset.bind === 'project.budget') {
+              const kpi = document.getElementById('kpiBudgetVal');
+              if (kpi) kpi.textContent = `${formatted || '0'} บาท`;
+            }
+          }
           setByPath(state, el.dataset.bind, el.value);
           saveState();
           if (state.activeView === 'home') {
@@ -4640,8 +4868,30 @@
                 }
               }
             }
-          } else if (el.dataset.bind === 'dailyRec.workDone') {
-            updateDailySuggestionsUI();
+          } else if (el.dataset.bind && el.dataset.bind.startsWith('dailyRec.')) {
+            const iso = state.daily.selectedDateIso;
+            const curRec = getActiveDailyRecord();
+            const hasWork = Boolean(
+              String(curRec.workDone || '').trim() ||
+              String(curRec.checkInTime || '').trim()
+            );
+            if (!state.paySummary.checkedDates) state.paySummary.checkedDates = {};
+            if (hasWork) {
+              state.paySummary.checkedDates[iso] = true;
+              const dtObj = fromIsoDate(iso);
+              if (dtObj) {
+                const ms = ensurePaySummaryMonths();
+                const exists = ms.some(m => m.year === dtObj.getFullYear() && m.month === dtObj.getMonth());
+                if (!exists) {
+                  ms.push({ year: dtObj.getFullYear(), month: dtObj.getMonth() });
+                  ms.sort((a, b) => (a.year - b.year) || (a.month - b.month));
+                }
+              }
+            } else if (el.dataset.bind === 'dailyRec.workDone' || el.dataset.bind === 'dailyRec.checkInTime') {
+              delete state.paySummary.checkedDates[iso];
+            }
+            saveState();
+            if (el.dataset.bind === 'dailyRec.workDone') updateDailySuggestionsUI();
             updatePreviewOnly();
           } else if (el.tagName === 'SELECT' || el.type === 'number') {
             renderContent();
@@ -5190,13 +5440,20 @@
         fresh.project.committee3Position = curP.committee3Position;
         fresh.project.secretaryName = curP.secretaryName;
         fresh.project.secretaryPosition = curP.secretaryPosition;
+        fresh.project.committeeMembers = Array.isArray(curP.committeeMembers)
+          ? curP.committeeMembers.map(m => ({ ...m }))
+          : fresh.project.committeeMembers;
         fresh.inspection.writtenAt = curP.orgName;
       }
       fresh.project.projectName = name;
       if (contractNo) fresh.project.contractNo = contractNo;
       if (budget) {
-        fresh.project.budget = budget;
-        fresh.inspection.payAmount = budget;
+        const cleanedB = String(budget).replace(/[^0-9.]/g, '');
+        const dotB = cleanedB.indexOf('.');
+        const intB = (dotB >= 0 ? cleanedB.slice(0, dotB) : cleanedB).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const fmtB = dotB >= 0 ? `${intB}.${cleanedB.slice(dotB + 1).replace(/\./g, '')}` : intB;
+        fresh.project.budget = fmtB || budget;
+        fresh.inspection.payAmount = fmtB || budget;
       }
       fresh.weekly.rows = Array.from({ length: 5 }, () => ({ detail: '', note: '' }));
       fresh.monthly.rows = Array.from({ length: 5 }, () => ({ detail: '', note: '' }));
@@ -5252,23 +5509,119 @@
       showToast('ลบโครงการเรียบร้อยแล้ว', 'info');
     });
 
-    // Export / Import JSON (supports multi-project backup & single-project import)
-    document.getElementById('btnExportJson').addEventListener('click', () => {
-      getActiveProjectEntry().data = state;
+    // Export / Import JSON (per-project or multi-project backup selector)
+    function buildExportFileName(selectedProjects) {
+      const safeFilePart = (s, maxLen = 60) => String(s || '')
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, '-')
+        .replace(/\s+/g, '_')
+        .slice(0, maxLen)
+        .replace(/^[_-]+|[_-]+$/g, '');
+      const primary = selectedProjects[0]?.data?.project || state.project;
+      const projPart = safeFilePart(primary?.projectName, 60) || 'โครงการก่อสร้าง';
+      const contractPart = safeFilePart(primary?.contractNo, 20);
+      const multiSuffix = selectedProjects.length > 1 ? `_รวม${selectedProjects.length}โครงการ` : '';
+      return `${projPart}${contractPart ? '_สัญญา' + contractPart : ''}${multiSuffix}.json`;
+    }
+
+    function executeProjectsExport(selectedProjects) {
+      if (!selectedProjects.length) {
+        showToast('กรุณาเลือกอย่างน้อย 1 โครงการ', 'error');
+        return;
+      }
       const payload = {
         format: 'thai_construction_multi_v4',
         exportedAt: new Date().toISOString(),
-        activeProjectId: projectsStore.activeProjectId,
-        projects: projectsStore.projects
+        activeProjectId: selectedProjects[0].id,
+        projects: selectedProjects
       };
+      const fileName = buildExportFileName(selectedProjects);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `บันทึกควบคุมงาน_${projectsStore.projects.length}โครงการ.json`;
+      a.download = fileName;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`สำรองข้อมูลครบทั้ง ${projectsStore.projects.length} โครงการเรียบร้อย`, 'success');
+      showToast(`สำรองข้อมูลไฟล์ "${fileName}" เรียบร้อย`, 'success');
+    }
+
+    const exportBackupModal = document.getElementById('exportBackupModal');
+    const exportProjectList = document.getElementById('exportProjectList');
+    const exportSelectedCount = document.getElementById('exportSelectedCount');
+    const exportFileNamePreview = document.getElementById('exportFileNamePreview');
+
+    function getCheckedExportProjects() {
+      const ids = Array.from(exportProjectList.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      return projectsStore.projects.filter(p => ids.includes(p.id));
+    }
+
+    function refreshExportModalSummary() {
+      const sel = getCheckedExportProjects();
+      exportSelectedCount.textContent = `เลือกไว้ ${sel.length} จาก ${projectsStore.projects.length} โครงการ`;
+      exportFileNamePreview.textContent = sel.length ? buildExportFileName(sel) : '— กรุณาเลือกอย่างน้อย 1 โครงการ —';
+    }
+
+    function openExportBackupModal() {
+      getActiveProjectEntry().data = state;
+      if (projectsStore.projects.length === 1) {
+        executeProjectsExport([projectsStore.projects[0]]);
+        return;
+      }
+      exportProjectList.innerHTML = projectsStore.projects.map((entry, idx) => {
+        const isCur = entry.id === projectsStore.activeProjectId;
+        const pName = entry.data?.project?.projectName || 'โครงการไม่มีชื่อ';
+        const cNo = entry.data?.project?.contractNo || '';
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${isCur ? 'border-blue-300 bg-blue-50/50' : 'border-slate-200 bg-white'} hover:border-blue-400 cursor-pointer transition">
+            <input type="checkbox" value="${esc(entry.id)}" ${isCur ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-blue-600 rounded shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-800 leading-snug">${idx + 1}. ${esc(pName)}</div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                ${cNo ? `<span class="text-[11px] text-slate-500">สัญญา ${esc(cNo)}</span>` : ''}
+                ${isCur ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-blue-600 text-white">กำลังเปิดอยู่</span>` : ''}
+              </div>
+            </div>
+          </label>
+        `;
+      }).join('');
+      exportProjectList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', refreshExportModalSummary);
+      });
+      refreshExportModalSummary();
+      exportBackupModal.classList.remove('hidden');
+      exportBackupModal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeExportBackupModal() {
+      exportBackupModal.classList.add('hidden');
+      exportBackupModal.classList.remove('flex');
+    }
+
+    document.getElementById('btnExportJson').addEventListener('click', openExportBackupModal);
+    document.getElementById('btnCloseExportModal').addEventListener('click', closeExportBackupModal);
+    document.getElementById('btnCancelExportModal').addEventListener('click', closeExportBackupModal);
+    document.getElementById('btnExportPickCurrent').addEventListener('click', () => {
+      exportProjectList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = (cb.value === projectsStore.activeProjectId);
+      });
+      refreshExportModalSummary();
+    });
+    document.getElementById('btnExportPickAll').addEventListener('click', () => {
+      exportProjectList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = true;
+      });
+      refreshExportModalSummary();
+    });
+    document.getElementById('btnConfirmExportModal').addEventListener('click', () => {
+      const sel = getCheckedExportProjects();
+      if (!sel.length) {
+        showToast('กรุณาเลือกอย่างน้อย 1 โครงการ', 'error');
+        return;
+      }
+      executeProjectsExport(sel);
+      closeExportBackupModal();
     });
 
     document.getElementById('inputImportJson').addEventListener('change', (e) => {
@@ -5278,19 +5631,26 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
+          getActiveProjectEntry().data = state;
           if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
-            projectsStore.projects = parsed.projects.map(entry => ({
-              id: entry.id || genProjId(),
+            const importedEntries = parsed.projects.map(entry => ({
+              oldId: entry.id,
+              id: genProjId(),
               data: normalizeProjectState(entry.data)
             }));
-            const validActive = projectsStore.projects.some(p => p.id === parsed.activeProjectId);
-            projectsStore.activeProjectId = validActive ? parsed.activeProjectId : projectsStore.projects[0].id;
-            state = getActiveProjectEntry().data;
+            importedEntries.forEach(item => {
+              projectsStore.projects.push({ id: item.id, data: item.data });
+            });
+            const matchedActive = importedEntries.find(x => x.oldId && x.oldId === parsed.activeProjectId) || importedEntries[0];
+            projectsStore.activeProjectId = matchedActive.id;
+            state = matchedActive.data;
             saveState();
             renderAll();
-            showToast(`นำเข้าข้อมูลครบ ${projectsStore.projects.length} โครงการเรียบร้อย`, 'success');
+            const msg = importedEntries.length === 1
+              ? `นำเข้าเพิ่มเป็นโครงการที่ ${projectsStore.projects.length} ("${matchedActive.data.project.projectName}") เรียบร้อย`
+              : `นำเข้าเพิ่มอีก ${importedEntries.length} โครงการเรียบร้อย (รวมทั้งหมด ${projectsStore.projects.length} โครงการ)`;
+            showToast(msg, 'success');
           } else {
-            // Legacy single-project JSON: add as a new project!
             const newId = genProjId();
             const norm = normalizeProjectState(parsed);
             projectsStore.projects.push({ id: newId, data: norm });
@@ -5298,7 +5658,7 @@
             state = norm;
             saveState();
             renderAll();
-            showToast(`นำเข้าโครงการ "${norm.project.projectName}" เพิ่มเรียบร้อย`, 'success');
+            showToast(`นำเข้าเพิ่มเป็นโครงการที่ ${projectsStore.projects.length} ("${norm.project.projectName}") เรียบร้อย`, 'success');
           }
         } catch (err) {
           showToast('ไฟล์ JSON ไม่ถูกต้อง', 'error');
