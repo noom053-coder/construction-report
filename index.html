@@ -88,6 +88,121 @@
       width: 100%;
       box-sizing: border-box;
     }
+    .a4-sheet-photo > .a4-fit-body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ===== EYE-COMFORT UI THEMES (Paper .a4-sheet always stays crisp white) ===== */
+    body.theme-warm {
+      background-color: #f2ece1 !important;
+      color: #2f2a24 !important;
+    }
+    body.theme-warm header {
+      background-color: #3a3228 !important;
+    }
+    body.theme-warm aside,
+    body.theme-warm #viewToolbar,
+    body.theme-warm .bg-white {
+      background-color: #faf6ee !important;
+      border-color: #dfd5c3 !important;
+    }
+    body.theme-warm .bg-slate-50,
+    body.theme-warm .bg-slate-50\/90,
+    body.theme-warm .bg-slate-100 {
+      background-color: #f3ecdf !important;
+    }
+    body.theme-warm .bg-slate-200 {
+      background-color: #e6dece !important;
+    }
+    body.theme-warm .a4-sheet,
+    body.theme-warm .a4-sheet * {
+      border-color: inherit;
+    }
+
+    body.theme-softgray {
+      background-color: #e4e9ef !important;
+      color: #1e293b !important;
+    }
+    body.theme-softgray header {
+      background-color: #263241 !important;
+    }
+    body.theme-softgray aside,
+    body.theme-softgray #viewToolbar,
+    body.theme-softgray .bg-white {
+      background-color: #f3f5f8 !important;
+      border-color: #d3dbe5 !important;
+    }
+    body.theme-softgray .bg-slate-50,
+    body.theme-softgray .bg-slate-50\/90,
+    body.theme-softgray .bg-slate-100 {
+      background-color: #e9eef4 !important;
+    }
+
+    body.theme-sage {
+      background-color: #e5efe8 !important;
+      color: #1f2e25 !important;
+    }
+    body.theme-sage header {
+      background-color: #1f3b2e !important;
+    }
+    body.theme-sage aside,
+    body.theme-sage #viewToolbar,
+    body.theme-sage .bg-white {
+      background-color: #f3f8f4 !important;
+      border-color: #cfe0d4 !important;
+    }
+    body.theme-sage .bg-slate-50,
+    body.theme-sage .bg-slate-50\/90,
+    body.theme-sage .bg-slate-100 {
+      background-color: #e8f1eb !important;
+    }
+
+    body.theme-dark {
+      background-color: #0f172a !important;
+      color: #e2e8f0 !important;
+    }
+    body.theme-dark header {
+      background-color: #020617 !important;
+      border-bottom: 1px solid #1e293b;
+    }
+    body.theme-dark aside,
+    body.theme-dark #viewToolbar,
+    body.theme-dark .bg-white {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.theme-dark .bg-slate-50,
+    body.theme-dark .bg-slate-50\/90,
+    body.theme-dark .bg-slate-100,
+    body.theme-dark .bg-slate-200 {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.theme-dark .text-slate-900,
+    body.theme-dark .text-slate-800,
+    body.theme-dark .text-slate-700 {
+      color: #f1f5f9 !important;
+    }
+    body.theme-dark .text-slate-600,
+    body.theme-dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    /* Always keep A4 paper & its contents true white/black regardless of UI theme */
+    .a4-sheet {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
     .a4-sheet.a4-compact {
       padding-top: 9mm !important;
       padding-bottom: 8mm !important;
@@ -222,13 +337,25 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.2 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v2.3 • อัปเดต 9 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Eye-Comfort Color Theme Selector -->
+        <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200" title="ปรับโทนสีถนอมสายตา">
+          <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+          <select id="selAppTheme" aria-label="ปรับโทนสี" class="bg-transparent text-xs text-slate-100 focus:outline-none cursor-pointer pr-1">
+            <option value="light" class="text-slate-900 bg-white">สว่างมาตรฐาน</option>
+            <option value="warm" class="text-slate-900 bg-white">ครีมถนอมสายตา</option>
+            <option value="softgray" class="text-slate-900 bg-white">เทาอ่อนสบายตา</option>
+            <option value="sage" class="text-slate-900 bg-white">เขียวอ่อนธรรมชาติ</option>
+            <option value="dark" class="text-slate-900 bg-white">โหมดมืดถนอมสายตา</option>
+          </select>
+        </div>
+
         <!-- Live Current Thai Calendar Trigger -->
         <button id="btnOpenCalendar" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition" title="เปิดปฏิทินปัจจุบัน">
           <i data-lucide="calendar" class="w-3.5 h-3.5 shrink-0"></i>
@@ -2718,32 +2845,32 @@
 
       const fit = pg.fitMode || 'contain';
       if (pg.layout === '1-full') {
-        photoGridHtml = `<div style="width: 90%; margin: 0 auto;">${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 345, fit, pg.slotNotes?.[0])}</div>`;
+        photoGridHtml = `<div style="width: 98%; margin: 0 auto;">${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 515, fit, pg.slotNotes?.[0])}</div>`;
       } else if (pg.layout === '2-stack') {
         photoGridHtml = `
           <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
-            <div style="width: 80%;">${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 168, fit, pg.slotNotes?.[0])}</div>
-            <div style="width: 80%;">${renderPhotoSlot(pg.items[1], 'ภาพที่ 2', 168, fit, pg.slotNotes?.[1])}</div>
+            <div style="width: 94%;">${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 248, fit, pg.slotNotes?.[0])}</div>
+            <div style="width: 94%;">${renderPhotoSlot(pg.items[1], 'ภาพที่ 2', 248, fit, pg.slotNotes?.[1])}</div>
           </div>
         `;
       } else if (pg.layout === '4-grid') {
         photoGridHtml = `
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; width: 96%; margin: 0 auto;">
-            ${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 166, fit, pg.slotNotes?.[0])}
-            ${renderPhotoSlot(pg.items[1], 'ภาพที่ 2', 166, fit, pg.slotNotes?.[1])}
-            ${renderPhotoSlot(pg.items[2], 'ภาพที่ 3', 166, fit, pg.slotNotes?.[2])}
-            ${renderPhotoSlot(pg.items[3], 'ภาพที่ 4', 166, fit, pg.slotNotes?.[3])}
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; width: 100%; margin: 0 auto;">
+            ${renderPhotoSlot(pg.items[0], 'ภาพที่ 1', 244, fit, pg.slotNotes?.[0])}
+            ${renderPhotoSlot(pg.items[1], 'ภาพที่ 2', 244, fit, pg.slotNotes?.[1])}
+            ${renderPhotoSlot(pg.items[2], 'ภาพที่ 3', 244, fit, pg.slotNotes?.[2])}
+            ${renderPhotoSlot(pg.items[3], 'ภาพที่ 4', 244, fit, pg.slotNotes?.[3])}
           </div>
         `;
       } else {
         photoGridHtml = `
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="width: 78%; margin: 0 auto;">
-              ${renderPhotoSlot(pg.items[0], 'ภาพที่ 1 (แนวนอนด้านบน)', 166, fit, pg.slotNotes?.[0])}
+            <div style="width: 86%; margin: 0 auto;">
+              ${renderPhotoSlot(pg.items[0], 'ภาพที่ 1 (แนวนอนด้านบน)', 242, fit, pg.slotNotes?.[0])}
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 88%; margin: 0 auto;">
-              ${renderPhotoSlot(pg.items[1], 'ภาพที่ 2 (ด้านล่างซ้าย)', 170, fit, pg.slotNotes?.[1])}
-              ${renderPhotoSlot(pg.items[2], 'ภาพที่ 3 (ด้านล่างขวา)', 170, fit, pg.slotNotes?.[2])}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 0 auto;">
+              ${renderPhotoSlot(pg.items[1], 'ภาพที่ 2 (ด้านล่างซ้าย)', 242, fit, pg.slotNotes?.[1])}
+              ${renderPhotoSlot(pg.items[2], 'ภาพที่ 3 (ด้านล่างขวา)', 242, fit, pg.slotNotes?.[2])}
             </div>
           </div>
         `;
@@ -4255,6 +4382,28 @@
     });
 
     // Initial render
+    // ==================== EYE-COMFORT THEME SWITCHER ====================
+    const THEME_STORAGE_KEY = 'thai_construction_ui_theme_v1';
+    function applyAppTheme(themeName) {
+      const valid = ['light', 'warm', 'softgray', 'sage', 'dark'];
+      const chosen = valid.includes(themeName) ? themeName : 'light';
+      document.body.classList.remove('theme-warm', 'theme-softgray', 'theme-sage', 'theme-dark');
+      if (chosen !== 'light') document.body.classList.add('theme-' + chosen);
+      const sel = document.getElementById('selAppTheme');
+      if (sel) sel.value = chosen;
+      try { localStorage.setItem(THEME_STORAGE_KEY, chosen); } catch (e) {}
+    }
+    const selThemeEl = document.getElementById('selAppTheme');
+    if (selThemeEl) {
+      selThemeEl.addEventListener('change', (e) => {
+        applyAppTheme(e.target.value);
+      });
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme) applyAppTheme(savedTheme);
+    } catch (e) {}
+
     renderAll();
   </script>
 </body>
