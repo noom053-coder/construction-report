@@ -64,10 +64,16 @@
     .sig-line {
       white-space: nowrap;
     }
+    :root {
+      --doc-font-pt: 14pt;
+    }
     .a4-memo {
       padding: 12mm 20mm 10mm 30mm !important;
-      font-size: 16pt;
+      font-size: var(--doc-font-pt, 14pt) !important;
       line-height: 1.28;
+    }
+    .a4-sheet .dotted-row {
+      font-size: var(--doc-font-pt, 14pt) !important;
     }
     .thai-indent {
       text-indent: 2.5cm;
@@ -343,7 +349,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-bold truncate leading-tight">โปรแกรมรายงานผลการก่อสร้าง</h1>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/20 text-sky-200 border border-sky-400/30 shrink-0">จัดทำโดย สมานชัย ปินใจ</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v3.4 • อัปเดต 9 ธ.ค. 2569</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">v3.5 • อัปเดต 11 ธ.ค. 2569</span>
           </div>
           <p id="headerProjectSubtitle" class="text-[11px] text-slate-300 truncate leading-tight">เทศบาลตำบลห้วยสัก • ก่อสร้างอาคารอเนกประสงค์</p>
         </div>
@@ -377,6 +383,18 @@
           <span>นำเข้า</span>
           <input id="inputImportJson" type="file" accept=".json" class="hidden" />
         </label>
+        <!-- Print A4 Font Size Selector (14pt+) -->
+        <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200" title="ปรับขนาดตัวอักษรเอกสาร A4 ก่อนพิมพ์">
+          <i data-lucide="type" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
+          <select id="selPrintFontSize" aria-label="ขนาดฟอนต์ก่อนพิมพ์" class="bg-transparent text-xs text-slate-100 focus:outline-none cursor-pointer pr-0.5">
+            <option value="14" class="text-slate-900 bg-white">14 pt</option>
+            <option value="15" class="text-slate-900 bg-white">15 pt</option>
+            <option value="16" class="text-slate-900 bg-white">16 pt (สารบรรณ)</option>
+            <option value="17" class="text-slate-900 bg-white">17 pt</option>
+            <option value="18" class="text-slate-900 bg-white">18 pt</option>
+          </select>
+        </div>
+
         <button id="btnPrintDoc" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow transition">
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span>พิมพ์ A4</span>
@@ -2383,9 +2401,27 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${inputField('ลักษณะดินฟ้าอากาศ', 'dailyRec.weather', rec.weather, '', 'text', 'เช่น แดดออก / ฝนตกช่วงบ่าย')}
-          ${inputField('เวลาเข้างาน', 'dailyRec.checkInTime', rec.checkInTime || '', '', 'text', 'เช่น 08.30 น. / 10.00 น.')}
+          ${inputField('ลักษณะดินฟ้าอากาศ (พิมพ์เพิ่มได้)', 'dailyRec.weather', rec.weather, '', 'text', 'เช่น ลมแรง / อื่นๆ...')}
+          ${inputField('เวลาเข้าหน้างาน', 'dailyRec.checkInTime', rec.checkInTime || '', '', 'text', 'เช่น 08.30 น. / 10.00 น.')}
         </div>
+        ${(() => {
+          const wOpts = ['แดดออก', 'แจ่มใส', 'มีเมฆมาก', 'ฝนตกช่วงเช้า', 'ฝนตกช่วงบ่าย', 'ฝนตกทั้งวัน', 'อากาศเย็น/มีหมอก'];
+          const wChecks = Array.isArray(rec.weatherChecks) ? rec.weatherChecks : [];
+          return `
+            <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-sky-900">ติ๊กเลือกลักษณะดินฟ้าอากาศ (แสดงช่อง ☑ บนกระดาษ A4):</span>
+                ${wChecks.length ? `<button type="button" id="btnClearWeatherChecks" class="text-[11px] font-semibold text-rose-600 hover:underline">ล้างติ๊ก</button>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${wOpts.map(opt => {
+                  const active = wChecks.includes(opt);
+                  return `<button type="button" data-weather-opt="${esc(opt)}" class="px-2 py-1 rounded-lg border text-xs font-semibold transition ${active ? 'bg-sky-600 text-white border-sky-600 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:border-sky-400 hover:bg-sky-50'}">${active ? '☑' : '☐'} ${esc(opt)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        })()}
         ${state.paySummary?.checkedDates?.[state.daily.selectedDateIso] ? `
           <div class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 flex items-center justify-between gap-2">
             <span>✓ วันนี้เชื่อมโยงติ๊ก (√) ไปยังตารางสรุปคุมงานแล้ว</span>
@@ -2446,7 +2482,7 @@
             <span class="text-xs text-slate-500">${formatThaiDateWithDay(dateObj)}</span>
           </div>
         ` : ''}
-        <div class="a4-sheet doc-font" style="padding: 10mm 13mm 10mm 15mm; font-size: 16pt; line-height: 1.26; display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="a4-sheet doc-font" style="padding: 10mm 13mm 10mm 15mm; font-size: var(--doc-font-pt, 14pt); line-height: 1.26; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="text-align: center; font-weight: 700; font-size: 19pt; line-height: 1.2;">${esc(p.orgName)}</div>
             <div style="text-align: center; font-weight: 700; font-size: 18pt; margin-bottom: 4px; line-height: 1.2;">รายงานประจำวัน</div>
@@ -2457,7 +2493,7 @@
               พ.ศ. ${esc(yearStr)}
             </div>
 
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 16pt; line-height: 1.26;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: var(--doc-font-pt, 14pt); line-height: 1.26;">
               <tr>
                 <td style="width: 175px; white-space: nowrap; font-weight: 700; text-decoration: underline; padding: 1px 6px 1px 0; vertical-align: top;">ชื่อโครงการ</td>
                 <td style="padding: 1px 0; vertical-align: top;">${esc(p.projectName)}</td>
@@ -2484,16 +2520,33 @@
               </tr>
             </table>
 
-            <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 18px; margin-top: 6px;">
+            <div style="display: grid; grid-template-columns: 2.3fr 1fr; gap: 16px; margin-top: 6px; align-items: start;">
               <div>
                 <div style="font-weight: 700; text-decoration: underline;">ลักษณะดินฟ้าอากาศ</div>
-                <div style="padding-left: 16px;">
-                  ${renderDottedLines(rec.weather, 1, blankMode)}
+                <div style="padding-left: 10px; margin-top: 2px; line-height: 1.35;">
+                  ${(() => {
+                    const a4WeatherOpts = ['แดดออก', 'แจ่มใส', 'มีเมฆมาก', 'ฝนตกช่วงเช้า', 'ฝนตกช่วงบ่าย', 'ฝนตกทั้งวัน'];
+                    const savedChecks = Array.isArray(rec.weatherChecks) ? rec.weatherChecks : [];
+                    const rawText = String(rec.weather || '').trim();
+                    const isCheckedOpt = (opt) => !blankMode && (savedChecks.includes(opt) || rawText === opt);
+                    const extraChecks = savedChecks.filter(x => !a4WeatherOpts.includes(x));
+                    const otherParts = [];
+                    if (!blankMode) {
+                      if (extraChecks.length) otherParts.push(...extraChecks);
+                      if (rawText && !a4WeatherOpts.includes(rawText) && !extraChecks.includes(rawText)) otherParts.push(rawText);
+                    }
+                    const otherText = otherParts.join(', ');
+                    const otherChecked = !blankMode && otherText.length > 0;
+                    const boxes = a4WeatherOpts.map(opt =>
+                      `<span style="white-space: nowrap; margin-right: 10px; display: inline-block;">${isCheckedOpt(opt) ? '☑' : '☐'} ${opt}</span>`
+                    ).join('');
+                    return `${boxes}<span style="white-space: nowrap; display: inline-block;">${otherChecked ? '☑' : '☐'} อื่นๆ <span class="dotted-line" style="min-width: 85px; padding: 0 4px;">${esc(otherText)}</span></span>`;
+                  })()}
                 </div>
               </div>
               <div>
-                <div style="font-weight: 700; text-decoration: underline;">เวลาเข้างาน</div>
-                <div style="padding-left: 16px;">
+                <div style="font-weight: 700; text-decoration: underline;">เวลาเข้าหน้างาน</div>
+                <div style="padding-left: 12px;">
                   ${renderDottedLines(rec.checkInTime || '', 1, blankMode)}
                 </div>
               </div>
@@ -2521,7 +2574,7 @@
               </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; gap: 6px; white-space: nowrap; font-size: 16pt;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; gap: 6px; white-space: nowrap; font-size: var(--doc-font-pt, 14pt);">
               <div>ช่างคุมงาน จำนวน <span class="dotted-line" style="min-width: 44px; text-align: center;">${blankMode ? '' : esc(rec.foremanCount)}</span> คน</div>
               <div>ช่างฝีมือ จำนวน <span class="dotted-line" style="min-width: 44px; text-align: center;">${blankMode ? '' : esc(rec.skilledCount)}</span> คน</div>
               <div>คนงาน จำนวน <span class="dotted-line" style="min-width: 44px; text-align: center;">${blankMode ? '' : esc(rec.laborCount)}</span> คน</div>
@@ -2535,7 +2588,7 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; justify-items: center; font-size: 16pt; line-height: 1.24;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; padding-top: 26px; justify-items: center; font-size: var(--doc-font-pt, 14pt); line-height: 1.24;">
             ${renderOfficialSig({ role: 'ผู้ควบคุมงาน', name: p.supervisorCoName, position: p.supervisorCoRole, lineWidth: '132px', roleWidth: '78px' })}
             ${renderOfficialSig({ role: 'ผู้ควบคุมงาน', name: p.supervisorMainName, position: p.supervisorMainRole, lineWidth: '132px', roleWidth: '78px' })}
           </div>
@@ -4803,6 +4856,34 @@
       const dailyCal = document.getElementById('dailyInlineCalendarMount');
       if (dailyCal) bindCalendarEvents(dailyCal, false);
 
+      // Daily weather quick-tick checkboxes
+      if (state.activeView === 'daily') {
+        container.querySelectorAll('[data-weather-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const opt = btn.dataset.weatherOpt;
+            const rec = getActiveDailyRecord();
+            if (!Array.isArray(rec.weatherChecks)) rec.weatherChecks = [];
+            const idx = rec.weatherChecks.indexOf(opt);
+            if (idx >= 0) {
+              rec.weatherChecks.splice(idx, 1);
+            } else {
+              rec.weatherChecks.push(opt);
+            }
+            saveState();
+            renderContent();
+          });
+        });
+        const btnClearW = document.getElementById('btnClearWeatherChecks');
+        if (btnClearW) {
+          btnClearW.addEventListener('click', () => {
+            const rec = getActiveDailyRecord();
+            rec.weatherChecks = [];
+            saveState();
+            renderContent();
+          });
+        }
+      }
+
       // Quick open cards on Home
       container.querySelectorAll('[data-open-view]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -5711,6 +5792,31 @@
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
       if (savedTheme) applyAppTheme(savedTheme);
     } catch (e) {}
+
+    // ==================== PRINT A4 FONT SIZE SWITCHER (14pt+) ====================
+    const PRINT_FONT_KEY = 'thai_construction_print_font_v1';
+    function applyPrintFontSize(ptVal) {
+      const validPts = ['14', '15', '16', '17', '18'];
+      const chosen = validPts.includes(String(ptVal)) ? String(ptVal) : '14';
+      document.documentElement.style.setProperty('--doc-font-pt', chosen + 'pt');
+      const sel = document.getElementById('selPrintFontSize');
+      if (sel) sel.value = chosen;
+      try { localStorage.setItem(PRINT_FONT_KEY, chosen); } catch (e) {}
+      requestAnimationFrame(autoFitA4Sheets);
+    }
+    const selPrintFontEl = document.getElementById('selPrintFontSize');
+    if (selPrintFontEl) {
+      selPrintFontEl.addEventListener('change', (e) => {
+        applyPrintFontSize(e.target.value);
+        showToast(`ปรับขนาดฟอนต์เอกสารเป็น ${e.target.value} pt แล้ว`, 'info');
+      });
+    }
+    try {
+      const savedFontPt = localStorage.getItem(PRINT_FONT_KEY);
+      applyPrintFontSize(savedFontPt || '14');
+    } catch (e) {
+      applyPrintFontSize('14');
+    }
 
     renderAll();
   </script>
